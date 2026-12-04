@@ -505,6 +505,14 @@
     return label ? '<a onclick="lihatWeb(' + i + ')">' + label + '</a> · ' + sheet : sheet;
   }
 
+  // Link dashboard Apps Script asal tiap area (dibuka di tab baru)
+  var DASH_GAS = {
+    SVC: 'https://script.google.com/macros/s/AKfycbxjND9N7CqYFGF0IhIJPaIwL1jZ-GLBpghXnJX0cUaF7G8nC1Nfov0wuj_sO7YQQ9_g2g/exec',
+    SSR: 'https://script.google.com/macros/s/AKfycbzerhXB501LLHv0-wkZKTgb53hDIF6v4bKhuAIZD1ZdB_poEW30B-O42uiUf15zgTBu/exec?app=1',
+    SPR: 'https://script.google.com/macros/s/AKfycbxAZgeGRwxv0-9N639WGBQT31aRrZnv_EmSH3tqASZ68_J25WbiZEUDmFhb9ItBIs78sQ/exec'
+  };
+  function linkDash(kode) { return DASH_GAS[kode] ? ' · <a target="_blank" rel="noopener" href="' + DASH_GAS[kode] + '">dashboard ↗</a>' : ''; }
+
   function dataPer(kode) {
     var s = META.sumber.filter(function (x) { return x.kode === kode; })[0];
     return s ? s.dataPer : '';
@@ -547,21 +555,21 @@
       ada(s.growthUe) ? 'vs ' + esc(R.labelLy) + ': ' + ang(s.ueLy) + ' unit (' + tebal(0, warnaTum(s.growthUe), tum(s.growthUe)) + ')' : '',
       lblLalu + ': ' + p0(s.achUeBl) + ' target (' + ang(s.uePrev) + ' unit)',
       lblYtd + ': ' + p0(s.achUeYtd) + ' target'
-    ], linkKatalog('SVC', 'ANALISA UE DETAIL', 'UE per cabang'));
+    ], linkKatalog('SVC', 'ANALISA UE DETAIL', 'UE per cabang') + linkDash('SVC'));
     h += kartu('Service · Revenue', 's.d. ' + esc(R.tglService), p0(s.achRev), warnaAch(s.achRev), 'vs target · ' + esc(L), [
       rp(s.rev) + ' dari ' + rp(tgtRevP) + sdHari,
       penuh(s.rev, tgtRevF, rp),
       ada(s.growthRev) ? 'vs ' + esc(R.labelLy) + ': ' + rp(s.revLy) + ' (' + tebal(0, warnaTum(s.growthRev), tum(s.growthRev)) + ')' : '',
       lblLalu + ': ' + p0(s.achRevBl) + ' target (' + rp(s.revPrev) + ')',
       lblYtd + ': ' + p0(s.achRevYtd) + ' target'
-    ], linkKatalog('SVC', 'RANK REVENUE', 'Peringkat revenue'));
+    ], linkKatalog('SVC', 'RANK REVENUE', 'Peringkat revenue') + linkDash('SVC'));
     h += kartu('Booking SSR → UE', esc(dataPer('SSR')), p1(ss.pct), warnaSsr(ss.pct), '% booking jadi UE · ' + esc(L), [
       'Jadi UE ' + ang(ss.ue) + ' dari ' + ang(ss.book) + ' booking',
       'Capaian target booking ' + p0(ss.cap) + ' (' + ang(ss.book) + '/' + ang(ss.tgt) + ')' + sdHari,
       penuh(ss.book, tgtBookF, function (x) { return ang(x) + ' booking'; }),
       lblLalu + ': ' + p1(ss.pctPrev) + ' · YTD sejak Jul: ' + p1(ss.pctYtd),
       'Belum jatuh tempo: ' + ang(ss.bjt) + ' booking'
-    ], linkKatalog('SSR', 'Detail Cabang', 'Detail booking'));
+    ], linkKatalog('SSR', 'Detail Cabang', 'Detail booking') + linkDash('SSR'));
     if (ada(sp.tgt) && sp.tgt > 0) {
       h += kartu('Sparepart partshop', esc(dataPer('SPRB')), p1(sp.ach), warnaAch(sp.ach), 'vs target · ' + esc(L), [
         rp(sp.dpp) + ' dari ' + rp(tgtSprP) + sdHari,
@@ -569,7 +577,7 @@
         'vs tahun lalu' + (berjalan ? ' (bagian bulan yang sama)' : '') + ': ' + rp(sp.tl) + ' (' + tebal(0, warnaTum(sp.growth), tum(sp.growth)) + ')',
         'Margin: ' + (ada(sp.margin) ? p1(sp.margin) : 'belum tersedia (menunggu HPP tgl 2–5)'),
         'YTD: ' + rp(sp.dppYtd) + ' · ' + p1(sp.achYtd) + ' target'
-      ], linkKatalog('SPR', 'Performa Cabang Bulanan', 'Performa cabang'));
+      ], linkKatalog('SPR', 'Performa Cabang Bulanan', 'Performa cabang') + linkDash('SPR'));
     } else {
       h += kartu('Sparepart partshop', '', '–', '', 'Bukan cabang kanal partshop', ['Target sparepart hanya untuk 8 cabang: LTM, CKP, LMP, SMG, MGL, KBM, SDA, DPS'], '');
     }
