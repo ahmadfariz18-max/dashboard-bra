@@ -52,7 +52,8 @@ PENGHUBUNG = """<script>
       run: buatRun(null, null),
       url: { getLocation: function (cb) {
         var p = {}; new URLSearchParams(location.search).forEach(function (v, k) { p[k] = v; });
-        cb({ hash: location.hash.replace(/^#/, ''), parameter: p });
+        var hasil = { hash: location.hash.replace(/^#/, ''), parameter: p };
+        setTimeout(function () { cb(hasil); }, 0);   // async seperti aslinya: tunggu semua skrip halaman selesai dimuat
       } },
       history: { replace: function (state, params, hash) {
         var q = new URLSearchParams(); Object.keys(params || {}).forEach(function (k) { if (params[k]) q.set(k, params[k]); });
