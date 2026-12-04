@@ -733,17 +733,17 @@
       'Revenue: ' + rp(s.rev) + ' · ' + tebal(0, warnaAch(s.achRev), p0(s.achRev)) + ' target',
       ada(s.growthUe) ? 'vs ' + esc(RING.labelLy) + ': UE ' + tebal(0, warnaTum(s.growthUe), tum(s.growthUe)) + ' · revenue ' + tebal(0, warnaTum(s.growthRev), tum(s.growthRev)) : '',
       'Bulan lalu: UE ' + p0(s.achUeBl) + ' · revenue ' + p0(s.achRevBl) + ' · YTD UE ' + p0(s.achUeYtd)
-    ], linkKatalog('SVC', 'ANALISA UE DETAIL', 'UE detail (pilih cabang di sel B4)'));
+    ], linkKatalog('SVC', 'ANALISA UE DETAIL', 'UE detail (pilih cabang di sel B4)') + linkDash('SVC'));
     x += kartu('Booking SSR → UE', esc(dataPer('SSR')), p1(ss.pct), warnaSsr(ss.pct), '% booking jadi UE · ' + esc(L), [
       'Capaian target booking ' + p0(ss.cap) + ' (' + ang(ss.book) + ' dari ' + ang(ss.tgt) + ')',
       'Jadi UE ' + ang(ss.ue) + ' · belum jatuh tempo ' + ang(ss.bjt),
       'Bulan lalu ' + p1(ss.pctPrev) + ' · YTD ' + p1(ss.pctYtd)
-    ], linkKatalog('SSR', 'Detail Cabang', 'Detail aktivitas (pilih cabang di sel B3)'));
+    ], linkKatalog('SSR', 'Detail Cabang', 'Detail aktivitas (pilih cabang di sel B3)') + linkDash('SSR'));
     x += sp.tgt > 0 ? kartu('Sparepart partshop', esc(dataPer('SPRB')), p1(sp.ach), warnaAch(sp.ach), 'Penjualan vs target · ' + rp(sp.dpp), [
       'Tahun lalu ' + rp(sp.tl) + ' (' + tebal(0, warnaTum(sp.growth), tum(sp.growth)) + ')',
       'YTD ' + rp(sp.dppYtd) + ' · ' + p1(sp.achYtd) + ' target',
       'Margin: ' + (ada(sp.margin) ? p1(sp.margin) : 'belum tersedia')
-    ], linkKatalog('SPR', 'DASHBOARD', 'Dashboard sparepart (pilih cabang di sel B4)'))
+    ], linkKatalog('SPR', 'DASHBOARD', 'Dashboard sparepart (pilih cabang di sel B4)') + linkDash('SPR'))
       : kartu('Sparepart partshop', '', '–', '', 'Bukan cabang kanal partshop', ['Target sparepart hanya untuk LTM, CKP, LMP, SMG, MGL, KBM, SDA, DPS'], '');
     x += kartu('Posisi WO · PI · piutang', esc(dataPer('WO')), ang(w.w30), w.pct30 >= 0.3 ? 'merah' : 'kuning', 'WO &gt;30 hari · ' + p0(w.pct30) + ' dari ' + ang(w.os) + ' WO', [
       '<a onclick="bukaDaftar(\'wo\')">WO &gt;30 hari: ' + ang(w.w30) + ' · ' + rp(w.nilai30) + '</a>',
