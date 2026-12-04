@@ -81,6 +81,9 @@
   table.peta { font-size: 12.5px; white-space: nowrap; }
   table.peta td.ang { text-align: right; font-variant-numeric: tabular-nums; }
   table.peta th { text-align: right; } table.peta th:first-child { text-align: left; }
+  table.peta th.bisa-urut { cursor: pointer; user-select: none; white-space: nowrap; } table.peta th.bisa-urut:hover { color: var(--utama); }
+  .urut-redup { opacity: .35; font-weight: 400; }
+  select.pilih-wil { font: inherit; font-weight: 700; text-transform: inherit; letter-spacing: inherit; color: inherit; border: 1px solid #c9dbe4; border-radius: 6px; padding: 3px 6px; background: #fff; cursor: pointer; }
   table.peta tbody tr { cursor: pointer; } table.peta tbody tr:hover td { filter: brightness(.96); }
   table.peta tr.ringkas td { font-weight: 700; background-color: #f7fbfd; }
   table.peta tr.ringkas td.hijau { background: var(--hijau-muda); } table.peta tr.ringkas td.kuning { background: var(--kuning-muda); } table.peta tr.ringkas td.merah { background: var(--merah-muda); }
@@ -192,7 +195,7 @@
   </main>
 
   <footer class="bawah">
-    Web app v1.4.0 · hanya membaca sheet master · angka dihitung di Google Sheet
+    Web app v1.6.0 · hanya membaca sheet master · angka dihitung di Google Sheet
     · <a href="#" id="muatUlang">Muat ulang data</a>
   </footer>
 
@@ -1000,7 +1003,7 @@
   /** Jumlahkan angka bulanan satu kunci (cabang/wilayah/nasional) untuk daftar bulan.
    *  tahunLalu = true: angka pembanding tahun lalu; bulan yang sejajar dengan bulan berjalan ikut diprorata. */
   function jumlahBulan(kode, bs, tahunLalu) {
-    var B = (TREN.bulanan || {})[kode] || {}, t = { ue: 0, tgtUe: 0, rev: 0, tgtRev: 0, jasa: 0, part: 0, adaSvc: false,
+    var B = (TREN.bulanan || {})[kode] || {}, t = { ue: 0, tgtUe: 0, rev: 0, tgtRev: 0, jasa: 0, part: 0, oli: 0, sm: 0, chem: 0, sub: 0, klaim: 0, adaSvc: false,
       book: 0, jadi: 0, bjt: 0, tgtBook: 0, adaSsr: false, spr: 0, tgtSpr: 0, lk: 0, dppLk: 0, tgtLk: 0, diskonRp: 0, faktur: 0,
       partshop: 0, adaSpr: false, lkLengkap: true, vin: 0, adaVin: false, nBulan: bs.length, tgtUePenuh: 0, tgtRevPenuh: 0, tgtSprPenuh: 0, tgtBookPenuh: 0 };
     bs.forEach(function (b) {
@@ -1008,7 +1011,9 @@
       var fs = faktorProrata('svc', b.y, b.m, tahunLalu), fp = faktorProrata('spr', b.y, b.m, tahunLalu);
       // bulan berjalan: target diprorata; tahun lalu: aktual diprorata (bagian bulan yang sama)
       var as = tahunLalu ? fs : 1, ap = tahunLalu ? fp : 1, ts = tahunLalu ? 1 : fs, tp = tahunLalu ? 1 : fp;
-      t.ue += o.ue * as; t.tgtUe += o.tgtUe * ts; t.rev += o.rev * as; t.tgtRev += o.tgtRev * ts; t.jasa += o.jasa * as; t.part += o.part * as; t.adaSvc = t.adaSvc || o.adaSvc;
+      t.ue += o.ue * as; t.tgtUe += o.tgtUe * ts; t.rev += o.rev * as; t.tgtRev += o.tgtRev * ts; t.jasa += o.jasa * as; t.part += o.part * as;
+      KOMP_REV.forEach(function (c) { t[c.k] += (o[c.k] || 0) * as; });
+      t.adaSvc = t.adaSvc || o.adaSvc;
       t.book += o.book; t.jadi += o.jadi; t.bjt += o.bjt; t.tgtBook += o.tgtBook; t.adaSsr = t.adaSsr || o.adaSsr;
       t.spr += o.spr * ap; t.tgtSpr += o.tgtSpr * tp; t.adaSpr = t.adaSpr || o.adaSpr;
       t.tgtUePenuh += o.tgtUe; t.tgtRevPenuh += o.tgtRev; t.tgtSprPenuh += o.tgtSpr; t.tgtBookPenuh += fs > 0 && fs < 1 ? o.tgtBook / fs : o.tgtBook;
@@ -1101,6 +1106,15 @@
           lk: P.lkLengkap ? P.lk : null, margin: marginP, tgtMargin: P.lkLengkap ? bagi(P.tgtLk, P.tgtSpr) : null, marginYtd: Y.lkLengkap && Y.dppLk ? Y.lk / Y.dppLk : null,
           diskon: P.lkLengkap ? bagi(P.diskonRp, P.spr) : null, faktur: P.faktur || null, partshop: b0.jenis === 'cabang' ? (P.partshop || null) : null },
         ssr: { book: ssr.book, ue: ssr.ue, bjt: ssr.bjt, pct: ssr.pct, tgt: ssr.tgt, cap: ssr.cap, pctYtd: ssr.pctYtd, capYtd: bagi(ssrYtd.book, ssrYtd.tgtBook) } });
+    });
+    // rincian revenue lain untuk periode pilihan
+    RING_ASLI.baris.forEach(function (b0, i) {
+      var k = b0.kode, P = jumlahBulan(k, bs), L = jumlahBulan(k, bsLy, true), Y = jumlahBulan(k, ytd), YL = jumlahBulan(k, ytdLy, true), sv = lap.baris[i].svc;
+      KOMP_REV.forEach(function (c) {
+        var K = c.k.charAt(0).toUpperCase() + c.k.slice(1);
+        sv[c.k] = P.adaSvc ? P[c.k] : null; sv['yoy' + K] = L.adaSvc ? naik(P[c.k], L[c.k]) : null;
+        sv[c.k + 'Ytd'] = Y.adaSvc ? Y[c.k] : null; sv['yoy' + K + 'Ytd'] = YL.adaSvc ? naik(Y[c.k], YL[c.k]) : null;
+      });
     });
     lap.marginKosong = lap.baris.some(function (b) { return b.jenis === 'nasional' && !ada(b.spr.margin); });
     return { ring: ring, lap: lap };
@@ -1268,26 +1282,72 @@
 
   function ytdLabel() { if (LAP.labelYtd) return LAP.labelYtd; var p = LAP.labelPeriode.split(' '); return 'YTD Jan–' + (p[0] || '').slice(0, 3) + ' ' + (p[1] || ''); }
 
+  // Rincian revenue (v1.6): Revenue = jasa + part + oli + sub material + chemical + sub order + klaim FS
+  var KOMP_REV = [{ k: 'oli', n: 'Oli' }, { k: 'sm', n: 'Sub material' }, { k: 'chem', n: 'Chemical' }, { k: 'sub', n: 'Sub order' }, { k: 'klaim', n: 'Klaim FS' }];
+  var SVC_TAB = { wil: '', urut: { p: null, y: null } };   // urut: [indeks kolom, 1 naik / -1 turun]
+
+  function kolomService(ytd) {
+    var x = ytd ? 'Ytd' : '', A = function (k) { return k + x; }, Y = function (k) { return 'yoy' + k.charAt(0).toUpperCase() + k.slice(1) + x; };
+    var nil = function (j, k) { return { j: j, v: function (s) { return s[k]; }, f: function (s) { return ang(s[k]); } }; };
+    var tm = function (j, k) { return { j: j, v: function (s) { return s[k]; }, f: function (s) { return tum(s[k]); }, w: function (s) { return warnaTum(s[k]); } }; };
+    var ac = function (j, k) { return { j: j, v: function (s) { return s[k]; }, f: function (s) { return p0(s[k]); }, w: function (s) { return warnaAch(s[k]); } }; };
+    var kol = [nil('UE', A('ue')), ac('Ach UE', 'achUe' + x), tm('YoY UE', 'yoyUe' + x), nil('VIN', A('vin')), tm('YoY VIN', 'yoyVin' + x),
+      nil('Revenue (Rp)', A('rev')), ac('Ach rev', 'achRev' + x), tm('YoY rev', 'yoyRev' + x),
+      nil('Jasa (Rp)', A('jasa')), tm('YoY jasa', Y('jasa')), nil('Part (Rp)', A('part')), tm('YoY part', Y('part'))];
+    KOMP_REV.forEach(function (c) { kol.push(nil(c.n + ' (Rp)', A(c.k)), tm('YoY ' + (c.k === 'klaim' ? 'klaim FS' : c.n.toLowerCase()), Y(c.k))); });
+    kol.push(nil('Rev/unit (Rp)', A('revpu')));
+    return kol;
+  }
+
+  /** Baris tabel Service: filter wilayah + urutan. Baris ringkasan (wilayah/nasional) selalu di bawah, tidak ikut diurutkan. */
+  function barisService(kol, urut) {
+    var w = SVC_TAB.wil, semua = LAP.baris;
+    var cab = semua.filter(function (b) { return b.jenis === 'cabang' && (!w || b.wil === w); });
+    var rk = semua.filter(function (b) { return b.jenis !== 'cabang' && (!w || (b.jenis === 'wilayah' && b.kode === w)); });
+    if (urut && kol[urut[0]]) {
+      var c = kol[urut[0]], arah = urut[1];
+      cab = cab.map(function (b, i) { return { b: b, i: i, v: c.v(b.svc) }; }).sort(function (a, b) {
+        var ka = ada(a.v), kb = ada(b.v);
+        if (!ka || !kb) return ka === kb ? a.i - b.i : ka ? -1 : 1;   // kosong selalu di bawah
+        return a.v === b.v ? a.i - b.i : (a.v - b.v) * arah;
+      }).map(function (o) { return o.b; });
+    }
+    return cab.concat(rk);
+  }
+
+  function tabelService(ytd) {
+    var kol = kolomService(ytd), id = ytd ? 'y' : 'p', urut = SVC_TAB.urut[id];
+    var wil = META.wilayah || [];
+    var pilih = '<select class="pilih-wil" onclick="event.stopPropagation()" onchange="SVC_TAB.wil=this.value;tampil()" title="Pilih wilayah">' +
+      '<option value="">Cabang · semua</option>' + wil.map(function (w) { return '<option value="' + esc(w) + '"' + (SVC_TAB.wil === w ? ' selected' : '') + '>Wilayah ' + esc(judulKata(w)) + '</option>'; }).join('') + '</select>';
+    var kepala = '<tr><th>' + pilih + '</th>' + kol.map(function (c, i) {
+      var tanda = urut && urut[0] === i ? (urut[1] > 0 ? ' ▲' : ' ▼') : ' <span class="urut-redup">⇅</span>';
+      var ket = urut && urut[0] === i ? (urut[1] > 0 ? 'Terendah → tertinggi. Klik lagi untuk urutan awal.' : 'Tertinggi → terendah. Klik lagi untuk terendah dulu.') : 'Klik untuk urutkan tertinggi → terendah';
+      return '<th class="bisa-urut" onclick="urutService(\'' + id + '\',' + i + ')" title="' + ket + '">' + c.j + tanda + '</th>';
+    }).join('') + '</tr>';
+    var isi = barisService(kol, urut).map(function (b) {
+      return barisLap(b, kol.map(function (c) { return sel(c.f(b.svc), c.w ? c.w(b.svc) : ''); }).join(''));
+    }).join('');
+    return '<div class="kartu tabel-geser"><table class="peta"><thead>' + kepala + '</thead><tbody>' + isi + '</tbody></table></div>';
+  }
+
+  /** Klik judul kolom: tertinggi dulu → terendah dulu → urutan awal. */
+  function urutService(id, i) {
+    var u = SVC_TAB.urut[id];
+    SVC_TAB.urut[id] = !u || u[0] !== i ? [i, -1] : u[1] < 0 ? [i, 1] : null;
+    tampil();
+  }
+
   function halService() {
     if (!pastikanLap()) return '<div class="kosong"><div class="putar"></div>Mengambil laporan service…</div>';
     var h = judulLap('Service per cabang');
-    var kepala = '<tr><th>Cabang</th><th>UE</th><th>Ach UE</th><th>YoY UE</th><th>VIN</th><th>YoY VIN</th><th>Revenue (Rp)</th><th>Ach rev</th><th>YoY rev</th>' +
-      '<th>Jasa (Rp)</th><th>YoY jasa</th><th>Part (Rp)</th><th>YoY part</th><th>Rev/unit (Rp)</th></tr>';
-    var t1 = '', t2 = '';
-    LAP.baris.forEach(function (b) {
-      var s = b.svc;
-      t1 += barisLap(b, sel(ang(s.ue)) + sel(p0(s.achUe), warnaAch(s.achUe)) + sel(tum(s.yoyUe), warnaTum(s.yoyUe)) + sel(ang(s.vin)) + sel(tum(s.yoyVin), warnaTum(s.yoyVin)) +
-        sel(ang(s.rev)) + sel(p0(s.achRev), warnaAch(s.achRev)) + sel(tum(s.yoyRev), warnaTum(s.yoyRev)) + sel(ang(s.jasa)) + sel(tum(s.yoyJasa), warnaTum(s.yoyJasa)) +
-        sel(ang(s.part)) + sel(tum(s.yoyPart), warnaTum(s.yoyPart)) + sel(ang(s.revpu)));
-      t2 += barisLap(b, sel(ang(s.ueYtd)) + sel(p0(s.achUeYtd), warnaAch(s.achUeYtd)) + sel(tum(s.yoyUeYtd), warnaTum(s.yoyUeYtd)) + sel(ang(s.vinYtd)) + sel(tum(s.yoyVinYtd), warnaTum(s.yoyVinYtd)) +
-        sel(ang(s.revYtd)) + sel(p0(s.achRevYtd), warnaAch(s.achRevYtd)) + sel(tum(s.yoyRevYtd), warnaTum(s.yoyRevYtd)) + sel(ang(s.jasaYtd)) + sel(tum(s.yoyJasaYtd), warnaTum(s.yoyJasaYtd)) +
-        sel(ang(s.partYtd)) + sel(tum(s.yoyPartYtd), warnaTum(s.yoyPartYtd)) + sel(ang(s.revpuYtd)));
-    });
-    h += '<div class="judul-baris">Service · ' + esc(LAP.labelPeriode) + '</div><div class="kartu tabel-geser"><table class="peta"><thead>' + kepala + '</thead><tbody>' + t1 + '</tbody></table></div>';
-    h += '<div class="judul-baris">Service · ' + esc(ytdLabel()) + '</div><div class="kartu tabel-geser"><table class="peta"><thead>' + kepala + '</thead><tbody>' + t2 + '</tbody></table></div>';
-    h += '<p class="ket kecil">UE = unit entry tanpa PDI. Revenue = DPP termasuk PDI (jasa, part, dan lainnya: oli, chemical, sublet). Rev/unit = revenue ÷ UE. ' +
-      'Jasa dan part dibandingkan dengan tahun lalu (bukan target) karena pembagian di file target berbeda. VIN = kendaraan unik yang servis, tanpa PDI. ' +
-      'Sumber: BRA Service Performance Analytics dan BRA VIN2VIN 2026.</p>';
+    h += '<div class="judul-baris">Service · ' + esc(LAP.labelPeriode) + '</div>' + tabelService(false);
+    h += '<div class="judul-baris">Service · ' + esc(ytdLabel()) + '</div>' + tabelService(true);
+    h += '<p class="ket kecil">Klik judul kolom untuk mengurutkan (tertinggi dulu, klik lagi terendah dulu, klik ketiga kembali ke urutan awal); baris wilayah dan nasional tetap di bawah. ' +
+      'Pilihan di kolom Cabang menampilkan cabang satu wilayah saja. ' +
+      'UE = unit entry tanpa PDI. Revenue = DPP termasuk PDI = jasa + part + oli + sub material + chemical + sub order + klaim FS. Rev/unit = revenue ÷ UE. ' +
+      'Rincian revenue dibandingkan dengan tahun lalu (bukan target) karena pembagian di file target berbeda. VIN = kendaraan unik yang servis, tanpa PDI. ' +
+      'Sumber: BRA Service Performance Analytics (tab F_MONTHLY) dan BRA VIN2VIN 2026.</p>';
     return h;
   }
 
