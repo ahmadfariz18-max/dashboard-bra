@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <title>Dashboard Aftersales BRA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="https://www.gstatic.com/images/branding/product/1x/sheets_2020q4_48dp.png">
+  <style>
+  :root {
+    --utama: #0891b2;      /* Sky Cyan */
+    --utama-tua: #0e7490;
+    --langit: #0ea5e9;
+    --latar: #f0f9ff;
+    --kartu: #ffffff;
+    --garis: #d6e9f2;
+    --teks: #0f2a36;
+    --redup: #557080;
+    --hijau: #15803d; --hijau-muda: #dcfce7;
+    --kuning: #a16207; --kuning-muda: #fef9c3;
+    --merah: #b91c1c; --merah-muda: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--latar); color: var(--teks); font-size: 14px; }
+  a { color: var(--utama-tua); }
+  .atas { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
+          padding: 14px 24px; background: linear-gradient(90deg, var(--utama-tua), var(--langit)); color: #fff; }
+  .merek { display: flex; gap: 12px; align-items: center; }
+  .logo { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.18); display: grid; place-items: center; font-weight: 700; letter-spacing: .5px; }
+  .judul { font-size: 18px; font-weight: 600; }
+  .sub { font-size: 12px; opacity: .9; }
+  .filter { display: flex; gap: 12px; flex-wrap: wrap; }
+  .filter label { font-size: 11px; display: flex; flex-direction: column; gap: 2px; opacity: .95; }
+  .filter select { font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 6px; border: 0; min-width: 170px; color: var(--teks); }
+  .pengguna { font-size: 12px; opacity: .95; }
+  .menu { display: flex; gap: 4px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--garis); overflow-x: auto; position: sticky; top: 0; z-index: 5; }
+  .menu a { padding: 12px 14px; cursor: pointer; text-decoration: none; color: var(--redup); border-bottom: 3px solid transparent; white-space: nowrap; font-weight: 500; }
+  .menu a.aktif { color: var(--utama-tua); border-bottom-color: var(--utama); }
+  main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 32px; }
+  h2 { font-size: 18px; margin: 4px 0 4px; }
+  .ket { color: var(--redup); font-size: 13px; margin: 0 0 16px; }
+  .kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .kartu h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .3px; text-transform: uppercase; color: var(--utama-tua); }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--garis); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .3px; color: var(--redup); background: #f7fbfd; }
+  .lencana { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .ok { background: var(--hijau-muda); color: var(--hijau); }
+  .waspada { background: var(--kuning-muda); color: var(--kuning); }
+  .putus { background: var(--merah-muda); color: var(--merah); }
+  .tombol { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--utama); color: #fff; text-decoration: none; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .tombol:hover { background: var(--utama-tua); }
+  .tombol.garis { background: #fff; color: var(--utama-tua); border: 1px solid var(--utama); }
+  .kode { font-weight: 700; color: var(--utama-tua); }
+  .segera { border-left: 4px solid var(--langit); }
+  .segera ul { margin: 8px 0 12px 18px; padding: 0; color: var(--redup); }
+  .kosong { padding: 48px; text-align: center; color: var(--redup); }
+  .putar { width: 28px; height: 28px; margin: 0 auto 12px; border: 3px solid var(--garis); border-top-color: var(--utama); border-radius: 50%; animation: p 0.8s linear infinite; }
+  @keyframes p { to { transform: rotate(360deg); } }
+  .galat { background: var(--merah-muda); color: var(--merah); border-color: #f5c2c2; }
+  .bawah { text-align: center; color: var(--redup); font-size: 12px; padding: 16px; }
+  .area { margin-top: 12px; font-weight: 600; color: var(--utama-tua); }
+  /* --- v0.2 Ringkasan --- */
+  .judul-baris { margin: 20px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--redup); }
+  .kpi-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .kpi { background: #fff; border: 1px solid var(--garis); border-top: 4px solid var(--langit); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+  .kpi.hijau { border-top-color: var(--hijau); } .kpi.kuning { border-top-color: #eab308; } .kpi.merah { border-top-color: var(--merah); }
+  .kpi-atas { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; color: var(--utama-tua); }
+  .kpi-sub { font-weight: 500; text-transform: none; color: var(--redup); text-align: right; }
+  .kpi-besar { font-size: 32px; font-weight: 700; margin: 6px 0 0; line-height: 1.1; }
+  .kpi.hijau .kpi-besar { color: var(--hijau); } .kpi.kuning .kpi-besar { color: var(--kuning); } .kpi.merah .kpi-besar { color: var(--merah); }
+  .kpi-ket { font-size: 12px; color: var(--redup); margin-bottom: 8px; }
+  .kpi ul { margin: 0; padding: 0 0 0 16px; font-size: 12.5px; line-height: 1.55; flex: 1; }
+  .kpi-link { margin-top: 10px; font-size: 12px; font-weight: 600; }
+  b.hijau, td.hijau { color: var(--hijau); } b.kuning, td.kuning { color: var(--kuning); } b.merah, td.merah { color: var(--merah); }
+  td.hijau { background: var(--hijau-muda); } td.kuning { background: var(--kuning-muda); } td.merah { background: var(--merah-muda); }
+  td.o1 { background: #fff7ed; } td.o2 { background: #ffedd5; } td.o3 { background: #fed7aa; } td.o4 { background: #fdba74; }
+  .tabel-geser { overflow-x: auto; padding: 0; }
+  table.peta { font-size: 12.5px; white-space: nowrap; }
+  table.peta td.ang { text-align: right; font-variant-numeric: tabular-nums; }
+  table.peta th { text-align: right; } table.peta th:first-child { text-align: left; }
+  table.peta tbody tr { cursor: pointer; } table.peta tbody tr:hover td { filter: brightness(.96); }
+  table.peta tr.ringkas td { font-weight: 700; background-color: #f7fbfd; }
+  table.peta tr.ringkas td.hijau { background: var(--hijau-muda); } table.peta tr.ringkas td.kuning { background: var(--kuning-muda); } table.peta tr.ringkas td.merah { background: var(--merah-muda); }
+  table.peta tr.aktif td:first-child { box-shadow: inset 4px 0 0 var(--utama); font-weight: 700; }
+  .ket.kecil { font-size: 11.5px; padding: 8px 12px 12px; margin: 0; }
+  .perhatian ul { margin: 0; padding-left: 18px; line-height: 1.7; }
+  .info { background: #e0f2fe; border-color: #bae6fd; color: var(--utama-tua); }
+  /* --- v0.3 Cabang + daftar --- */
+  .chip-baris { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+  .chip { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--garis); background: #fff; font-size: 12px; cursor: pointer; text-decoration: none; color: var(--teks); }
+  .chip.aktif { background: var(--utama); border-color: var(--utama); color: #fff; font-weight: 600; }
+  .kpi a, .kpi-link a { cursor: pointer; }
+  .tab-baris { display: flex; gap: 4px; border-bottom: 1px solid var(--garis); margin: -4px 0 12px; overflow-x: auto; }
+  .tab { padding: 8px 12px; cursor: pointer; text-decoration: none; color: var(--redup); border-bottom: 3px solid transparent; white-space: nowrap; font-weight: 600; font-size: 13px; }
+  .tab.aktif { color: var(--utama-tua); border-bottom-color: var(--utama); }
+  .alat { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .alat input[type=search] { flex: 1; min-width: 220px; padding: 7px 10px; border: 1px solid var(--garis); border-radius: 8px; font: inherit; }
+  .centang { font-size: 12px; color: var(--redup); display: flex; gap: 6px; align-items: center; }
+  table.daftar th { cursor: pointer; user-select: none; text-align: left; } table.daftar th.kanan { text-align: right; }
+  table.daftar tbody tr { cursor: default; }
+  table.tren tbody tr { cursor: default; } table.tren tr.aktif td:first-child { box-shadow: inset 4px 0 0 var(--utama); }
+  td.redup, .redup { color: var(--redup); font-size: 12px; }
+  .halaman { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; font-size: 12px; color: var(--redup); }
+  .kanan-auto { margin-left: auto; }
+  /* --- v0.4 grafik riwayat --- */
+  svg.grafik { width: 100%; height: auto; display: block; }
+  svg.grafik .garis-bantu { stroke: var(--garis); stroke-width: 1; }
+  svg.grafik .label-sumbu { font-size: 11px; fill: var(--redup); }
+  svg.grafik .garis-data { stroke: var(--utama); stroke-width: 2.5; }
+  svg.grafik .titik { fill: #fff; stroke: var(--utama); stroke-width: 2; }
+  svg.grafik .label-akhir { font-size: 12px; font-weight: 700; fill: var(--utama-tua); }
+  /* --- v1.1 panel Lihat di web --- */
+  .panel { position: fixed; inset: 0; background: rgba(15, 42, 54, .45); z-index: 50; display: flex; justify-content: center; align-items: stretch; padding: 24px; }
+  .panel[hidden] { display: none; }
+  body.panel-buka { overflow: hidden; }
+  .panel-kotak { background: var(--latar); border-radius: 14px; width: min(1400px, 100%); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+  .panel-atas { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px 18px; background: #fff; border-bottom: 1px solid var(--garis); flex-wrap: wrap; }
+  .panel-tab { font-size: 16px; font-weight: 700; color: var(--utama-tua); }
+  .panel-sub { font-size: 12px; color: var(--redup); }
+  .panel-aksi { display: flex; gap: 8px; flex-wrap: wrap; }
+  .panel-aksi a, .kpi-link a { cursor: pointer; }
+  .panel-isi { padding: 14px 18px; overflow: auto; flex: 1; }
+  .panel-tabel { background: #fff; border: 1px solid var(--garis); border-radius: 10px; }
+  .panel-tabel table.daftar th { position: sticky; top: 0; background: #f7fbfd; z-index: 1; }
+  .pengantar { font-size: 12px; color: var(--redup); margin-bottom: 10px; line-height: 1.6; }
+  .dua-tombol { display: inline-flex; gap: 6px; white-space: nowrap; }
+  .dua-tombol a { cursor: pointer; }
+  /* --- v1.3.2 layar minta akses --- */
+  body.tanpa-akses .filter, body.tanpa-akses .menu { display: none !important; }
+  .akses-kotak { max-width: 640px; margin: 32px auto; background: #fff; border: 1px solid var(--garis); border-radius: 16px; padding: 32px 28px; text-align: center; }
+  .akses-ikon { font-size: 40px; margin-bottom: 4px; }
+  .akses-kotak h2 { font-size: 22px; margin: 4px 0 8px; }
+  .akses-langkah { text-align: left; margin: 16px auto 20px; max-width: 480px; line-height: 1.7; padding-left: 20px; }
+  .akses-tombol { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .tombol.besar { font-size: 14px; padding: 10px 20px; }
+  /* --- v1.4 login --- */
+  .form-login { display: flex; flex-direction: column; gap: 10px; max-width: 340px; margin: 14px auto; text-align: left; }
+  .form-login h3 { margin: 8px 0 0; font-size: 14px; color: var(--utama-tua); }
+  .form-login label { font-size: 12px; color: var(--redup); display: flex; flex-direction: column; gap: 4px; }
+  .form-login input { font: inherit; font-size: 14px; padding: 9px 11px; border: 1px solid var(--garis); border-radius: 8px; color: var(--teks); }
+  .form-login button { border: 0; cursor: pointer; }
+  .login-pesan { min-height: 18px; font-size: 12.5px; color: var(--merah); }
+  .pesan-ok { background: var(--hijau-muda); color: var(--hijau); padding: 12px; border-radius: 8px; font-size: 13px; margin-top: 10px; }
+  body.tanpa-akses .bawah { display: none; }
+  @media (max-width: 640px) {
+    .panel { padding: 0; } .panel-kotak { border-radius: 0; }
+    .kpi-besar { font-size: 26px; }
+    .atas { padding: 12px 14px; }
+    .filter select { min-width: 140px; }
+    .kartu { overflow-x: auto; }
+  }
+</style>
+
+</head>
+<body>
+  <header class="atas">
+    <div class="merek">
+      <div class="logo">BRA</div>
+      <div>
+        <div class="judul">Dashboard Aftersales BRA</div>
+        <div class="sub" id="infoData">Memuat data…</div>
+      </div>
+    </div>
+    <div class="filter" id="filter" hidden>
+      <label>Jenis
+        <select id="fJenis"><option>Bulan</option><option>Quarter</option><option>YTD</option></select>
+      </label>
+      <label>Periode
+        <select id="fPeriode"></select>
+      </label>
+      <label>Cakupan
+        <select id="fCakupan"></select>
+      </label>
+    </div>
+    <div class="pengguna" id="pengguna"></div>
+  </header>
+
+  <nav class="menu" id="menu">
+    <a data-hal="ringkasan">Ringkasan</a>
+    <a data-hal="cabang">Cabang</a>
+    <a data-hal="service">Service</a>
+    <a data-hal="sparepart">Sparepart</a>
+    <a data-hal="posisi">Booking &amp; Posisi</a>
+    <a data-hal="sumber">Sumber Data</a>
+  </nav>
+
+  <main id="isi">
+    <div class="kosong"><div class="putar"></div>Memuat…</div>
+  </main>
+
+  <footer class="bawah">
+    Web app v1.4.0 · hanya membaca sheet master · angka dihitung di Google Sheet
+    · <a href="#" id="muatUlang">Muat ulang data</a>
+  </footer>
+
+  <div id="panel" class="panel" hidden>
+    <div class="panel-kotak">
+      <div class="panel-atas"><div id="panelJudul"></div><div id="panelAksi" class="panel-aksi"></div></div>
+      <div id="panelIsi" class="panel-isi"></div>
+    </div>
+  </div>
+
+  <script>var AWAL = null;</script>
+  <script>
+  // Penghubung ke Apps Script: meniru google.script.run / url / history di halaman luar Google.
+  (function () {
+    var API_URL = 'https://script.google.com/macros/s/AKfycbydwtDICjcyt7vbVabJBuqiyWbTMTRpHKcSg61SZa5ZCqzMNlwa82K4-ISztN2j6SAx/exec';
+    function panggil(fn, args) {
+      return fetch(API_URL, { method: 'POST', credentials: 'omit', redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+        .then(function (r) { if (!r.ok) throw new Error('Server dashboard tidak menjawab (' + r.status + '). Coba lagi.'); return r.json(); })
+        .then(function (j) { if (!j.ok) throw new Error(j.error || 'Terjadi kesalahan.'); return j.data; });
+    }
+    function buatRun(ok, gagal) {
+      return new Proxy({}, { get: function (_, nama) {
+        if (nama === 'withSuccessHandler') return function (f) { return buatRun(f, gagal); };
+        if (nama === 'withFailureHandler') return function (f) { return buatRun(ok, f); };
+        return function () {
+          var args = [].slice.call(arguments);
+          panggil(String(nama), args)
+            .then(function (d) { if (ok) ok(d); })
+            .catch(function (e) {
+              var err = e instanceof Error ? e : new Error(String(e));
+              if (/Failed to fetch|NetworkError|Load failed/i.test(err.message)) err = new Error('Koneksi ke server dashboard gagal. Periksa internet lalu coba lagi.');
+              if (gagal) gagal(err); else console.error(err);
+            });
+        };
+      } });
+    }
+    window.google = { script: {
+      run: buatRun(null, null),
+      url: { getLocation: function (cb) {
+        var p = {}; new URLSearchParams(location.search).forEach(function (v, k) { p[k] = v; });
+        cb({ hash: location.hash.replace(/^#/, ''), parameter: p });
+      } },
+      history: { replace: function (state, params, hash) {
+        var q = new URLSearchParams(); Object.keys(params || {}).forEach(function (k) { if (params[k]) q.set(k, params[k]); });
+        history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : '') + (hash ? '#' + hash : ''));
+      } }
+    } };
+  })();
+</script>
+<script>
+  var META = null;
+  // v1.4: sesi login (token) disimpan di browser ini; tanpa token -> layar login
+  var TOKEN = (function () { try { return localStorage.getItem('braDashToken') || ''; } catch (e) { return ''; } })();
+  function simpanToken(t) { TOKEN = t || ''; try { if (t) localStorage.setItem('braDashToken', t); else localStorage.removeItem('braDashToken'); } catch (e) {} }
+  var STATE = { hal: 'ringkasan', p: '', c: 'NASIONAL', j: 'Bulan' };
+  var HALAMAN = ['ringkasan', 'cabang', 'service', 'sparepart', 'posisi', 'sumber'];
+  var NAMA_AREA = { SVC: 'Service', SSR: 'Booking SSR', SPR: 'Sparepart', SPRB: 'Sparepart (bulan berjalan)',
+                    WO: 'WO Outstanding', PI: 'Pending Purchase Invoice', AR: 'Piutang (AR)', V2V: 'VIN to VIN' };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  // ---------- mulai ----------
+  google.script.url.getLocation(function (loc) {
+    var h = (loc.hash || '').replace(/^#\/?/, '');
+    if (HALAMAN.indexOf(h) >= 0) STATE.hal = h;
+    // catatan: nama parameter 'c' dan 'sid' dipakai Apps Script sendiri, jadi tidak boleh dipakai
+    if (loc.parameter.periode) STATE.p = loc.parameter.periode;
+    if (loc.parameter.cakupan) STATE.c = loc.parameter.cakupan;
+    if (['Bulan', 'Quarter', 'YTD'].indexOf(loc.parameter.jenis) >= 0) STATE.j = loc.parameter.jenis;
+    if (TOKEN) muat(false); else tampilLogin('');
+  });
+
+  function muat(segar) {
+    if (!TOKEN) { tampilLogin(''); return; }
+    document.body.classList.remove('tanpa-akses');
+    $('isi').innerHTML = '<div class="kosong"><div class="putar"></div>Memuat data dari sheet master…</div>';
+    if (segar) { TREN = null; LAP = null; DAFTAR = {}; TABWEB = {}; }
+    google.script.run
+      .withSuccessHandler(function (r) { META = r.meta; RING = r.ring; RING_ASLI = null; siapkan(); tampil(); muatLatar(); })
+      .withFailureHandler(galat)
+      .getAwal(TOKEN, !!segar);
+  }
+
+  /** Muat data halaman lain diam-diam supaya perpindahan halaman langsung tampil. */
+  function muatLatar() {
+    setTimeout(function () {
+      if (!TREN && !TREN_MUAT) {
+        TREN_MUAT = true;
+        google.script.run.withSuccessHandler(function (t) { TREN = t; TREN_MUAT = false; if (['cabang', 'sparepart', 'ringkasan'].indexOf(STATE.hal) >= 0 || !periodeBawaan()) tampil(); })
+          .withFailureHandler(function () { TREN_MUAT = false; }).getTren(TOKEN);
+      }
+      if (!LAP && !LAP_MUAT) {
+        LAP_MUAT = true;
+        google.script.run.withSuccessHandler(function (x) { LAP = x; LAP_MUAT = false; if (['service', 'sparepart', 'posisi'].indexOf(STATE.hal) >= 0 || !periodeBawaan()) tampil(); })
+          .withFailureHandler(function () { LAP_MUAT = false; }).getLaporan(TOKEN);
+      }
+    }, 300);
+  }
+
+  function galat(e) {
+    var pesan = (e && e.message) || String(e);
+    if (pesan.indexOf('SESI|') >= 0) { simpanToken(''); tampilLogin(pesan.split('SESI|')[1]); return; }
+    var akses = pesan.indexOf('AKSES|') >= 0, pa = pesanAkses(pesan);
+    $('infoData').textContent = akses ? 'Belum punya akses' : 'Gagal memuat data';
+    $('isi').innerHTML = '<div class="kartu galat"><h3>' + (akses ? 'Akses belum dibuka' : 'Terjadi kesalahan') +
+      '</h3><p>' + esc(pa.teks) + '</p>' + (akses ? tombolMintaAkses(pa.url) + '<p><a href="#" onclick="muat(true);return false">Sudah disetujui? Muat ulang</a></p>'
+      : '<p><a href="#" onclick="muat(true);return false">Coba lagi</a></p>') + '</div>';
+  }
+
+  // ---------- LOGIN (v1.4) ----------
+  function tampilLogin(pesan) {
+    document.body.classList.add('tanpa-akses');
+    tutupPanel();
+    $('infoData').textContent = 'Silakan login';
+    $('pengguna').innerHTML = '';
+    $('isi').innerHTML = '<div class="akses-kotak"><div class="akses-ikon">🔐</div><h2>Masuk ke Dashboard Aftersales BRA</h2>' +
+      (pesan ? '<p class="ket">' + esc(pesan) + '</p>' : '<p class="ket">Masukkan username dan password yang diberikan admin.</p>') +
+      '<form class="form-login" onsubmit="masuk();return false">' +
+      '<label>Username<input id="lUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>' +
+      '<label>Password<input id="lPw" type="password" autocomplete="current-password" required></label>' +
+      '<div id="lPesan" class="login-pesan"></div>' +
+      '<button class="tombol besar" id="lTombol" type="submit">Masuk</button></form>' +
+      '<p class="redup">Belum punya akun atau lupa password? <a href="#" onclick="tampilMinta();return false">Minta akses ke admin</a></p>' +
+      '<div id="kotakMinta" hidden></div></div>';
+    setTimeout(function () { if ($('lUser')) $('lUser').focus(); }, 50);
+  }
+  function masuk() {
+    var u = $('lUser').value, p = $('lPw').value;
+    $('lTombol').disabled = true; $('lPesan').textContent = 'Memeriksa…';
+    google.script.run
+      .withSuccessHandler(function (r) { simpanToken(r.token); $('lPw').value = ''; muat(false); })
+      .withFailureHandler(function (e) { $('lTombol').disabled = false; $('lPesan').textContent = (e && e.message) || String(e); $('lPw').value = ''; $('lPw').focus(); })
+      .login(u, p);
+  }
+  function tampilMinta() {
+    var k = $('kotakMinta'); k.hidden = false;
+    k.innerHTML = '<form class="form-login" onsubmit="kirimMinta();return false"><h3>Minta akses</h3>' +
+      '<label>Nama<input id="mNama" required maxlength="80"></label>' +
+      '<label>Cabang / jabatan<input id="mCabang" maxlength="60"></label>' +
+      '<label>Email atau nomor WA<input id="mKontak" required maxlength="80"></label>' +
+      '<label>Keterangan (opsional)<input id="mPesan" maxlength="300" placeholder="mis. lupa password"></label>' +
+      '<div id="mHasil" class="login-pesan"></div><button class="tombol garis besar" id="mTombol" type="submit">Kirim permintaan</button></form>';
+    $('mNama').focus();
+  }
+  function kirimMinta() {
+    $('mTombol').disabled = true; $('mHasil').textContent = 'Mengirim…';
+    google.script.run
+      .withSuccessHandler(function () { $('kotakMinta').innerHTML = '<div class="pesan-ok">Permintaan terkirim. Admin akan menghubungi Anda lewat kontak yang Anda isi.</div>'; })
+      .withFailureHandler(function (e) { $('mTombol').disabled = false; $('mHasil').textContent = (e && e.message) || String(e); })
+      .mintaAkses({ nama: $('mNama').value, cabang: $('mCabang').value, kontak: $('mKontak').value, pesan: $('mPesan').value });
+  }
+  function keluar() {
+    if (!confirm('Keluar dari dashboard di browser ini?')) return;
+    var t = TOKEN; simpanToken('');
+    google.script.run.logout(t);
+    META = null; RING = null; TREN = null; LAP = null; DAFTAR = {};
+    tampilLogin('Anda sudah keluar.');
+  }
+  function bukaGantiPassword() {
+    $('panel').hidden = false; document.body.classList.add('panel-buka');
+    $('panelJudul').innerHTML = '<div class="panel-tab">Ganti password</div>';
+    $('panelAksi').innerHTML = '<a class="tombol" onclick="tutupPanel()">Tutup ✕</a>';
+    $('panelIsi').innerHTML = '<div class="akses-kotak"><form class="form-login" onsubmit="simpanPassword();return false">' +
+      '<label>Password lama<input id="gLama" type="password" autocomplete="current-password" required></label>' +
+      '<label>Password baru (min. 8 karakter, huruf dan angka)<input id="gBaru" type="password" autocomplete="new-password" required></label>' +
+      '<label>Ulangi password baru<input id="gUlang" type="password" autocomplete="new-password" required></label>' +
+      '<div id="gHasil" class="login-pesan"></div><button class="tombol besar" id="gTombol" type="submit">Simpan password baru</button></form></div>';
+    $('gLama').focus();
+  }
+  function simpanPassword() {
+    if ($('gBaru').value !== $('gUlang').value) { $('gHasil').textContent = 'Password baru dan ulangannya tidak sama.'; return; }
+    $('gTombol').disabled = true; $('gHasil').textContent = 'Menyimpan…';
+    google.script.run
+      .withSuccessHandler(function (r) { simpanToken(r.token); $('panelIsi').innerHTML = '<div class="akses-kotak"><div class="pesan-ok">Password berhasil diganti. Perangkat lain yang memakai akun ini perlu login ulang.</div></div>'; })
+      .withFailureHandler(function (e) {
+        var m = (e && e.message) || String(e);
+        if (m.indexOf('SESI|') >= 0) { galat(e); return; }
+        $('gTombol').disabled = false; $('gHasil').textContent = m;
+      })
+      .gantiPassword(TOKEN, $('gLama').value, $('gBaru').value);
+  }
+
+  /** Pesan server "AKSES|teks|url" -> {teks, url}. url = link file; dibuka akun tanpa akses = halaman Request access Google. */
+  function pesanAkses(p) {
+    p = String(p || '');
+    if (p.indexOf('AKSES|') < 0) return { teks: p, url: '' };
+    var a = p.split('AKSES|')[1].split('|');
+    return { teks: a[0], url: a[1] || '' };
+  }
+  function tombolMintaAkses(url) {
+    return url ? '<p><a class="tombol" target="_blank" href="' + esc(url) + '">Minta akses ↗</a></p>' : '';
+  }
+
+  function siapkan() {
+    var pg = META.pengguna || {}, gaya = ' style="color:#fff;font-weight:600;cursor:pointer"';
+    $('pengguna').innerHTML = esc(pg.nama || pg.username || '') + (pg.cabang ? ' · ' + esc(pg.cabang) : '') +
+      ' · <a' + gaya + ' onclick="bukaGantiPassword()">Ganti password</a> · <a' + gaya + ' onclick="keluar()">Keluar</a>' +
+      (META.urlAdmin ? ' · <a' + gaya + ' target="_blank" href="' + esc(META.urlAdmin) + '">Pengaturan akses ↗</a>' : '');
+    $('infoData').textContent = 'Data disegarkan ' + (META.refresh || '–') + ' · dibaca ' + META.dibaca;
+    var fp = $('fPeriode'), fc = $('fCakupan');
+    fp.innerHTML = META.periode.map(function (p) { return '<option>' + esc(p) + '</option>'; }).join('');
+    if (!STATE.p || META.periode.indexOf(STATE.p) < 0) STATE.p = META.periode[0] || '';
+    fp.value = STATE.p;
+    var opsi = '<option value="NASIONAL">Nasional</option><optgroup label="Wilayah">' +
+      META.wilayah.map(function (w) { return '<option value="W:' + esc(w) + '">Wilayah ' + esc(judulKata(w)) + '</option>'; }).join('') +
+      '</optgroup><optgroup label="Cabang">' +
+      META.cabang.map(function (c) { return '<option value="' + esc(c.kode) + '">' + esc(c.kode + ' · ' + c.nama) + '</option>'; }).join('') +
+      '</optgroup>';
+    fc.innerHTML = opsi;
+    if (!fc.querySelector('option[value="' + STATE.c + '"]')) STATE.c = 'NASIONAL';
+    fc.value = STATE.c;
+    fp.onchange = function () { STATE.p = fp.value; simpanUrl(); tampil(); };
+    var fj = $('fJenis'); fj.value = STATE.j; fj.onchange = function () { STATE.j = fj.value; simpanUrl(); tampil(); };
+    fc.onchange = function () { STATE.c = fc.value; simpanUrl(); tampil(); };
+    $('filter').hidden = false;
+  }
+
+  function judulKata(s) { return String(s).toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
+
+  function simpanUrl() {
+    google.script.history.replace(null, { periode: STATE.p, cakupan: STATE.c, jenis: STATE.j }, STATE.hal);
+  }
+
+  document.querySelectorAll('.menu a').forEach(function (a) {
+    a.addEventListener('click', function () { STATE.hal = a.dataset.hal; simpanUrl(); tampil(); });
+  });
+  $('muatUlang').addEventListener('click', function (e) { e.preventDefault(); RING = null; TREN = null; DAFTAR = {}; LAP = null; RING_ASLI = null; LAP_ASLI = null; PERIODE_CACHE = {}; muat(true); });
+
+  // ---------- halaman ----------
+  function tampil() {
+    document.querySelectorAll('.menu a').forEach(function (a) { a.classList.toggle('aktif', a.dataset.hal === STATE.hal); });
+    if (!META) return;
+    if (STATE.hal !== 'sumber' && !aturPeriode()) { $('isi').innerHTML = '<div class="kosong"><div class="putar"></div>Menghitung periode ' + esc(STATE.j) + '…</div>'; return; }
+    var f = { ringkasan: halRingkasan, cabang: halCabang, service: halService, sparepart: halSparepart, posisi: halPosisi, sumber: halSumber }[STATE.hal];
+    $('isi').innerHTML = f();
+    window.scrollTo(0, 0);
+    if (UI.gulir && $('daftar')) { UI.gulir = false; $('daftar').scrollIntoView(); }
+  }
+
+  function labelCakupan() {
+    if (STATE.c === 'NASIONAL') return 'Nasional';
+    if (STATE.c.indexOf('W:') === 0) return 'Wilayah ' + judulKata(STATE.c.slice(2));
+    var c = META.cabang.filter(function (x) { return x.kode === STATE.c; })[0];
+    return c ? c.kode + ' · ' + c.nama : STATE.c;
+  }
+
+  function urlTab(gid) { return META.urlSheet + '#gid=' + gid; }
+
+  function segera(judul, tahap, isi, gid, labelTab) {
+    return '<h2>' + judul + '</h2><p class="ket">' + esc(STATE.p) + ' · ' + esc(labelCakupan()) + '</p>' +
+      '<div class="kartu segera"><h3>Dibangun di tahap ' + tahap + '</h3><ul>' +
+      isi.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<a class="tombol garis" target="_blank" href="' + urlTab(gid) + '">Sementara buka ' + labelTab + ' di sheet ↗</a></div>';
+  }
+
+  // ---------- RINGKASAN (v0.2) ----------
+  var RING = null, RING_MUAT = false;
+
+  function halRingkasan() {
+    if (!RING) {
+      if (!RING_MUAT) {
+        RING_MUAT = true;
+        google.script.run
+          .withSuccessHandler(function (r) { RING = r; RING_MUAT = false; if (STATE.hal === 'ringkasan') tampil(); })
+          .withFailureHandler(function (e) { RING_MUAT = false; galat(e); })
+          .getRingkasan(TOKEN);
+      }
+      return '<div class="kosong"><div class="putar"></div>Mengambil angka ringkasan…</div>';
+    }
+    return ringkasanHtml();
+  }
+
+  // format angka (bahasa Indonesia, rupiah lengkap)
+  function ada(x) { return x !== null && x !== undefined && x !== '' && !isNaN(x); }
+  function ang(x) { return ada(x) ? Math.round(x).toLocaleString('id-ID') : '–'; }
+  function rp(x) { return ada(x) ? 'Rp ' + Math.round(x).toLocaleString('id-ID') : '–'; }
+  function p0(x) { return ada(x) ? Math.round(x * 100) + '%' : '–'; }
+  function p1(x) { return ada(x) ? (x * 100).toFixed(1).replace('.', ',') + '%' : '–'; }
+  function tum(x) { return ada(x) ? (x > 0 ? '+' : '') + (x * 100).toFixed(1).replace('.', ',') + '%' : '–'; }
+  function warnaAch(x) { return !ada(x) ? '' : x >= 1 ? 'hijau' : x >= 0.9 ? 'kuning' : 'merah'; }
+  function warnaSsr(x) { return !ada(x) ? '' : x >= 0.75 ? 'hijau' : x >= 0.65 ? 'kuning' : 'merah'; }
+  function warnaAr(x) { return !ada(x) ? '' : x < RING.arBatas.waspada ? 'hijau' : x < RING.arBatas.kritis ? 'kuning' : 'merah'; }
+  function warnaTum(x) { return !ada(x) ? '' : x >= 0 ? 'hijau' : 'merah'; }
+
+  function kodeCakupan() { return STATE.c.indexOf('W:') === 0 ? STATE.c.slice(2) : STATE.c; }
+
+  function barisCakupan() {
+    var kode = kodeCakupan();
+    return RING.baris.filter(function (b) { return b.kode === kode; })[0] ||
+           RING.baris.filter(function (b) { return b.kode === 'NASIONAL'; })[0];
+  }
+
+  function kartu(judul, sub, besar, warna, ket, baris, tautan) {
+    return '<div class="kpi ' + (warna || '') + '"><div class="kpi-atas"><span>' + judul + '</span><span class="kpi-sub">' + (sub || '') + '</span></div>' +
+      '<div class="kpi-besar">' + besar + '</div><div class="kpi-ket">' + ket + '</div>' +
+      '<ul>' + baris.filter(Boolean).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      (tautan ? '<div class="kpi-link">' + tautan + '</div>' : '') + '</div>';
+  }
+
+  function linkKatalog(kode, tab, label) {
+    var i = -1;
+    META.katalog.forEach(function (x, j) { if (i < 0 && x.kode === kode && x.tab === tab) i = j; });
+    var k = META.katalog[i];
+    if (!k || !k.url) return '';
+    var sheet = '<a target="_blank" href="' + esc(k.url) + '">spreadsheet ↗</a>';
+    return label ? '<a onclick="lihatWeb(' + i + ')">' + label + '</a> · ' + sheet : sheet;
+  }
+
+  function dataPer(kode) {
+    var s = META.sumber.filter(function (x) { return x.kode === kode; })[0];
+    return s ? s.dataPer : '';
+  }
+
+  function tebal(x, warna, isi) { return '<b class="' + warna + '">' + isi + '</b>'; }
+
+  function ringkasanHtml() {
+    var b = barisCakupan(), R = RING, L = R.labelBerjalan;
+    var h = '<h2>Ringkasan · ' + esc(b.nama) + '</h2><p class="ket">' + esc(L) + (R._kustom ? '' : ' · hari kerja ' + ang(R.hk) + ' dari ' + ang(R.hkBulan)) +
+      ' · angka dibaca ' + esc(R.dibaca) + '</p>';
+    if (R._kustom) {
+      h += '<div class="kartu info">Periode ' + esc(L) + ' dihitung dari angka bulanan. ' + (R.prorataInfo ? esc(R.prorataInfo) + ' ' : '') +
+        'Dibanding ' + esc(R.labelLy) + (R.labelLalu !== '–' ? ' dan ' + esc(R.labelLalu) : '') + '. WO, invoice, dan piutang: ' + esc(R.posisiLabel) + '.</div>';
+    }
+    var s = b.svc, ss = b.ssr, sp = b.spr, w = b.wo, pi = b.pi, ar = b.ar, v = b.vin;
+    var lblLalu = R._kustom ? esc(R.labelLalu) : 'Bulan lalu', lblYtd = R._kustom ? 'YTD' : 'YTD s.d. bulan lalu';
+    var posLbl = function (k) { return R._kustom ? esc(R.posisiLabel) : esc(dataPer(k)); };
+    // bulan berjalan: angka besar = vs target s.d. hari ini (prorata hari kerja); tambahan = vs target 1 bulan penuh
+    var prr = (R._kustom ? RING_ASLI.prorata : R.prorata) || {};
+    var fk = function (j) { var x = prr[j] || {}; return ada(x.f) && x.f > 0 && x.f < 1 ? x.f : 1; };
+    var fS = fk('svc'), fP = fk('spr');
+    var berjalan = R._kustom ? !!R.berjalan : (fS < 1 || fP < 1);
+    var lblPenuh = !R._kustom || R.satuBulan ? 'Target 1 bulan penuh' : 'Target periode penuh';
+    var tgtUeP = R._kustom ? s.tgtUe : (ada(s.tgtUe) ? s.tgtUe * fS : null), tgtUeF = R._kustom ? s.tgtUePenuh : s.tgtUe;
+    var tgtRevP = R._kustom ? s.tgtRev : (ada(s.tgtRev) ? s.tgtRev * fS : null), tgtRevF = R._kustom ? s.tgtRevPenuh : s.tgtRev;
+    var tgtSprP = R._kustom ? sp.tgt : (ada(sp.tgt) ? sp.tgt * fP : null), tgtSprF = R._kustom ? sp.tgtPenuh : sp.tgt;
+    var tgtBookF = R._kustom ? ss.tgtPenuh : (ada(ss.tgt) ? ss.tgt / fS : null);
+    var penuh = function (nilai, target, fmt) {
+      if (!berjalan || !ada(target) || !target) return '';
+      return lblPenuh + ': ' + fmt(target) + ' → tercapai <b>' + p1(nilai / target) + '</b>';
+    };
+    var sdHari = berjalan ? ' (target s.d. hari ini)' : '';
+
+    h += '<div class="judul-baris">Status per area · ' + esc(L) + '</div><div class="kpi-grid">';
+    h += kartu('Service · Unit Entry', 's.d. ' + esc(R.tglService), p0(s.achUe), warnaAch(s.achUe), 'vs target · ' + esc(L), [
+      ang(s.ue) + ' dari ' + ang(tgtUeP) + ' unit' + sdHari,
+      penuh(s.ue, tgtUeF, function (x) { return ang(x) + ' unit'; }) +
+        (berjalan && ada(s.proyUe) && tgtUeF ? ' · proyeksi akhir bulan ' + ang(s.proyUe) + ' unit (' + p0(s.proyUe / tgtUeF) + ')' : ''),
+      ada(s.growthUe) ? 'vs ' + esc(R.labelLy) + ': ' + ang(s.ueLy) + ' unit (' + tebal(0, warnaTum(s.growthUe), tum(s.growthUe)) + ')' : '',
+      lblLalu + ': ' + p0(s.achUeBl) + ' target (' + ang(s.uePrev) + ' unit)',
+      lblYtd + ': ' + p0(s.achUeYtd) + ' target'
+    ], linkKatalog('SVC', 'ANALISA UE DETAIL', 'UE per cabang'));
+    h += kartu('Service · Revenue', 's.d. ' + esc(R.tglService), p0(s.achRev), warnaAch(s.achRev), 'vs target · ' + esc(L), [
+      rp(s.rev) + ' dari ' + rp(tgtRevP) + sdHari,
+      penuh(s.rev, tgtRevF, rp),
+      ada(s.growthRev) ? 'vs ' + esc(R.labelLy) + ': ' + rp(s.revLy) + ' (' + tebal(0, warnaTum(s.growthRev), tum(s.growthRev)) + ')' : '',
+      lblLalu + ': ' + p0(s.achRevBl) + ' target (' + rp(s.revPrev) + ')',
+      lblYtd + ': ' + p0(s.achRevYtd) + ' target'
+    ], linkKatalog('SVC', 'RANK REVENUE', 'Peringkat revenue'));
+    h += kartu('Booking SSR → UE', esc(dataPer('SSR')), p1(ss.pct), warnaSsr(ss.pct), '% booking jadi UE · ' + esc(L), [
+      'Jadi UE ' + ang(ss.ue) + ' dari ' + ang(ss.book) + ' booking',
+      'Capaian target booking ' + p0(ss.cap) + ' (' + ang(ss.book) + '/' + ang(ss.tgt) + ')' + sdHari,
+      penuh(ss.book, tgtBookF, function (x) { return ang(x) + ' booking'; }),
+      lblLalu + ': ' + p1(ss.pctPrev) + ' · YTD sejak Jul: ' + p1(ss.pctYtd),
+      'Belum jatuh tempo: ' + ang(ss.bjt) + ' booking'
+    ], linkKatalog('SSR', 'Detail Cabang', 'Detail booking'));
+    if (ada(sp.tgt) && sp.tgt > 0) {
+      h += kartu('Sparepart partshop', esc(dataPer('SPRB')), p1(sp.ach), warnaAch(sp.ach), 'vs target · ' + esc(L), [
+        rp(sp.dpp) + ' dari ' + rp(tgtSprP) + sdHari,
+        penuh(sp.dpp, tgtSprF, rp),
+        'vs tahun lalu' + (berjalan ? ' (bagian bulan yang sama)' : '') + ': ' + rp(sp.tl) + ' (' + tebal(0, warnaTum(sp.growth), tum(sp.growth)) + ')',
+        'Margin: ' + (ada(sp.margin) ? p1(sp.margin) : 'belum tersedia (menunggu HPP tgl 2–5)'),
+        'YTD: ' + rp(sp.dppYtd) + ' · ' + p1(sp.achYtd) + ' target'
+      ], linkKatalog('SPR', 'Performa Cabang Bulanan', 'Performa cabang'));
+    } else {
+      h += kartu('Sparepart partshop', '', '–', '', 'Bukan cabang kanal partshop', ['Target sparepart hanya untuk 8 cabang: LTM, CKP, LMP, SMG, MGL, KBM, SDA, DPS'], '');
+    }
+    h += '</div>';
+
+    h += '<div class="judul-baris">' + (R._kustom ? 'Posisi · ' + esc(R.posisiLabel) : 'Posisi saat ini') + '</div><div class="kpi-grid tiga">';
+    h += kartu('WO Outstanding', posLbl('WO'), ang(w.w30), w.pct30 >= 0.3 ? 'merah' : 'kuning', 'WO terbuka &gt;30 hari · ' + p0(w.pct30) + ' dari ' + ang(w.os) + ' WO', [
+      'Nilai WO &gt;30 hari: ' + rp(w.nilai30),
+      'Menunggu bayar ATPM: ' + ang(w.atpm) + ' · Perlu tindakan cabang: ' + ang(w.tindakan),
+      'WO lebih dari 360 hari: ' + ang(w.w360)
+    ], '<a onclick="bukaDaftar(\'wo\')">Lihat daftar WO ›</a> · ' + linkKatalog('WO', 'Per Cabang', ''));
+    h += kartu('Pending Purchase Invoice', posLbl('PI'), ang(pi.jml), '', 'invoice pending · ' + rp(pi.rp), [
+      'Menunggu approval PM/BM/ADH: ' + ang(pi.apprJml) + ' inv · ' + rp(pi.apprRp),
+      'Sudah ada Date Payment, belum Received: ' + ang(pi.dpJml) + ' inv · ' + rp(pi.dpRp),
+      'Umur &gt;7 hari: ' + ang(pi.rawanJml) + ' inv · &gt;1 tahun (data lama): ' + ang(pi.lamaJml) + ' inv'
+    ], '<a onclick="bukaDaftar(\'pi\')">Lihat daftar invoice ›</a> · ' + linkKatalog('PI', 'Detail Pending', ''));
+    var arTot = (ar.svcTot || 0) + (ar.prtTot || 0), arLjt = (ar.svcLjt || 0) + (ar.prtLjt || 0);
+    var arPct = arTot > 0 ? arLjt / arTot : null;
+    h += kartu('Piutang (AR)', posLbl('AR'), p1(arPct), warnaAr(arPct), 'lewat jatuh tempo · ' + rp(arLjt) + ' dari ' + rp(arTot), [
+      'Service: ' + tebal(0, warnaAr(ar.svcPct), p1(ar.svcPct)) + ' lewat JT (' + esc(ar.svcStatus || '–') + ') · ' + rp(ar.svcLjt),
+      ar.prtTot > 0 ? 'Sparepart: ' + tebal(0, warnaAr(ar.prtPct), p1(ar.prtPct)) + ' lewat JT (' + esc(ar.prtStatus || '–') + ') · ' + rp(ar.prtLjt) : 'Sparepart: tidak ada piutang',
+      'Piutang &gt;60 hari: service ' + rp(ar.svc60) + ' · sparepart ' + rp(ar.prt60)
+    ], '<a onclick="bukaDaftar(\'arsvc\')">Lihat daftar piutang ›</a> · ' + linkKatalog('AR', 'Detail Service', ''));
+    h += '</div>';
+
+    h += '<div class="judul-baris">VIN to VIN · unit unik · ' + esc(R.labelPeriode) + '</div><div class="kpi-grid tiga">';
+    h += kartu('VIN to VIN', esc(dataPer('V2V')), ang(v.per), warnaTum(v.yoy), 'VIN unik · ' + esc(R.labelPeriode) + ' · tanpa PDI', [
+      'vs ' + esc(R.labelLy) + ': ' + ang(v.ly) + ' (' + tebal(0, warnaTum(v.yoy), tum(v.yoy)) + ')',
+      'vs ' + esc(R.labelLalu) + ': ' + ang(v.prev) + ' (' + tum(v.mom) + ')'
+    ], linkKatalog('V2V', 'VIN2VIN', 'Data VIN2VIN'));
+    h += kartu('VIN to VIN · YTD', '', tum(v.ytdYoy), warnaTum(v.ytdYoy), 'vs YTD tahun lalu', [
+      ang(v.ytd) + ' VIN dari ' + ang(v.ytdLy) + ' tahun lalu',
+      'Selisih: ' + (ada(v.ytd) && ada(v.ytdLy) ? (v.ytd - v.ytdLy > 0 ? '+' : '') + ang(v.ytd - v.ytdLy) : '–') + ' VIN'
+    ], '');
+    var cab = RING.baris.filter(function (x) { return x.jenis === 'cabang' && ada(x.vin.yoy); });
+    var naik = cab.filter(function (x) { return x.vin.yoy > 0.0005; }).sort(function (a, c) { return c.vin.yoy - a.vin.yoy; });
+    var turun = cab.filter(function (x) { return x.vin.yoy < -0.0005; }).sort(function (a, c) { return a.vin.yoy - c.vin.yoy; });
+    h += kartu('Naik / turun per cabang', '', naik.length + ' naik · ' + turun.length + ' turun', '', 'VIN ' + esc(R.labelPeriode) + ' vs ' + esc(R.labelLy), [
+      'Naik: ' + (naik.map(function (x) { return x.kode + ' ' + tum(x.vin.yoy); }).join(', ') || '–'),
+      'Turun: ' + (turun.map(function (x) { return x.kode + ' ' + tum(x.vin.yoy); }).join(', ') || '–')
+    ], linkKatalog('V2V', 'Analisa VIN: Per cabang', 'VIN per cabang'));
+    h += '</div>';
+
+    h += stokKartuRingkasan();
+    h += petaCabang() + perluPerhatian();
+    return h;
+  }
+
+  function sel(isi, warna) { return '<td class="ang ' + (warna || '') + '">' + isi + '</td>'; }
+
+  function petaCabang() {
+    var R = RING, kodeAktif = kodeCakupan();
+    var maxWo = Math.max.apply(null, R.baris.filter(function (b) { return b.jenis === 'cabang'; }).map(function (b) { return b.wo.w30 || 0; }));
+    var h = '<div class="judul-baris">Peta cabang · klik baris untuk melihat cabang itu</div><div class="kartu tabel-geser"><table class="peta"><thead><tr>' +
+      '<th>Cabang</th><th>UE vs target</th><th>Revenue vs target</th><th>% booking jadi UE</th><th>Capaian booking</th><th>Sparepart ach</th>' +
+      '<th>WO &gt;30 hr</th><th>% &gt;30 hr</th><th>PI &gt;7 hr</th><th>Total PI pending (Rp)</th><th>Piutang svc</th><th>Piutang part</th><th>VIN YoY</th></tr></thead><tbody>';
+    R.baris.forEach(function (b) {
+      var nilaiC = b.jenis === 'wilayah' ? 'W:' + b.kode : b.kode;
+      var kls = (b.jenis !== 'cabang' ? 'ringkas ' : '') + (b.kode === kodeAktif ? 'aktif' : '');
+      var oranye = maxWo > 0 && b.jenis === 'cabang' ? 'o' + Math.min(4, Math.ceil((b.wo.w30 || 0) / maxWo * 4)) : '';
+      h += '<tr class="' + kls + '" onclick="pilihCakupan(\'' + nilaiC + '\')">' +
+        '<td>' + esc(b.jenis === 'cabang' ? b.kode + ' · ' + b.nama : b.nama) + '</td>' +
+        sel(p0(b.svc.achUe), warnaAch(b.svc.achUe)) + sel(p0(b.svc.achRev), warnaAch(b.svc.achRev)) +
+        sel(p1(b.ssr.pct), warnaSsr(b.ssr.pct)) + sel(p0(b.ssr.cap)) +
+        sel(b.spr.tgt > 0 ? p1(b.spr.ach) : '–', b.spr.tgt > 0 ? warnaAch(b.spr.ach) : '') +
+        sel(ang(b.wo.w30), oranye) + sel(p0(b.wo.pct30)) + sel(ang(b.pi.rawanJml)) + sel(ang(b.pi.rp)) +
+        sel(p1(b.ar.svcPct), warnaAr(b.ar.svcPct)) + sel(b.ar.prtTot > 0 ? p1(b.ar.prtPct) : '–', b.ar.prtTot > 0 ? warnaAr(b.ar.prtPct) : '') +
+        sel(tum(b.vin.yoy), warnaTum(b.vin.yoy)) + '</tr>';
+    });
+    h += '</tbody></table><p class="ket kecil">Hijau = di atas target / aman, kuning = mendekati / waspada, merah = di bawah target / kritis. ' +
+      'SSR: hijau ≥75%, kuning ≥65%. Piutang: aman &lt;15%, waspada 15–30%, kritis ≥30%. WO: makin oranye makin banyak dibanding cabang lain. ' +
+      'Cabang kecil sudah digabung ke induknya.</p></div>';
+    return h;
+  }
+
+  function perluPerhatian() {
+    var C = RING.baris.filter(function (b) { return b.jenis === 'cabang'; }), L = RING.labelBerjalan, out = [];
+    function daftar(arr, f) { return arr.map(f).join(', '); }
+    var a = C.filter(function (b) { return b.ar.svcPct >= RING.arBatas.kritis; });
+    if (a.length) out.push('Piutang service kritis (≥30% lewat JT): ' + daftar(a, function (b) { return b.kode + ' ' + p0(b.ar.svcPct); }));
+    a = C.filter(function (b) { return b.ar.prtTot > 0 && b.ar.prtPct >= RING.arBatas.kritis; });
+    if (a.length) out.push('Piutang sparepart kritis (≥30% lewat JT): ' + daftar(a, function (b) { return b.kode + ' ' + p0(b.ar.prtPct); }));
+    a = C.filter(function (b) { return ada(b.ssr.pct) && b.ssr.pct < 0.65; });
+    if (a.length) out.push('Booking SSR ' + L + ' di zona merah (% jadi UE &lt;65%): ' + daftar(a, function (b) { return b.kode + ' ' + p1(b.ssr.pct); }));
+    a = C.filter(function (b) { return ada(b.svc.achUe); }).sort(function (x, y) { return x.svc.achUe - y.svc.achUe; }).slice(0, 3);
+    if (a.length) out.push('UE ' + L + ' terendah vs target: ' + daftar(a, function (b) { return b.kode + ' ' + p0(b.svc.achUe); }));
+    a = C.filter(function (b) { return ada(b.vin.yoy) && b.vin.yoy <= -0.1; }).sort(function (x, y) { return x.vin.yoy - y.vin.yoy; });
+    if (a.length) out.push('VIN to VIN ' + RING.labelPeriode + ' turun lebih dari 10% vs ' + RING.labelLy + ': ' + daftar(a, function (b) { return b.kode + ' ' + tum(b.vin.yoy); }));
+    a = C.filter(function (b) { return b.spr.tgt > 0 && b.spr.ach < 1; });
+    if (a.length) out.push('Sparepart ' + L + ' di bawah target: ' + daftar(a, function (b) { return b.kode + ' ' + p1(b.spr.ach); }));
+    a = C.slice().sort(function (x, y) { return (y.wo.w30 || 0) - (x.wo.w30 || 0); }).slice(0, 3);
+    var pi = C.filter(function (b) { return b.pi.apprRp > 0; }).sort(function (x, y) { return y.pi.apprRp - x.pi.apprRp; }).slice(0, 3);
+    out.push('WO &gt;30 hari terbanyak: ' + daftar(a, function (b) { return b.kode + ' ' + ang(b.wo.w30) + ' WO'; }) +
+      (pi.length ? ' · PI menunggu approval terbesar: ' + daftar(pi, function (b) { return b.kode + ' ' + rp(b.pi.apprRp); }) : ''));
+    return '<div class="judul-baris">Perlu perhatian</div><div class="kartu perhatian"><ul>' +
+      out.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+  }
+
+  function pilihCakupan(c) {
+    STATE.c = c; $('fCakupan').value = c; simpanUrl(); tampil();
+  }
+
+  // ---------- CABANG (v0.3) ----------
+  var TREN = null, TREN_MUAT = false;
+  var DAFTAR = {}, DAFTAR_MUAT = {};
+  var UI = { tab: 'wo', cari: '', semua: false, urut: null, hal: 0, gulir: false };
+  var BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  var PER_HAL = 100;
+
+  function pastikanRing(lanjut) {
+    if (RING) return true;
+    if (!RING_MUAT) {
+      RING_MUAT = true;
+      google.script.run.withSuccessHandler(function (r) { RING = r; RING_MUAT = false; lanjut(); })
+        .withFailureHandler(function (e) { RING_MUAT = false; galat(e); }).getRingkasan(TOKEN);
+    }
+    return false;
+  }
+
+  function halCabang() {
+    var siap = pastikanRing(function () { if (STATE.hal === 'cabang') tampil(); });
+    if (!TREN && !TREN_MUAT) {
+      TREN_MUAT = true;
+      google.script.run.withSuccessHandler(function (t) { TREN = t; TREN_MUAT = false; if (STATE.hal === 'cabang' || !periodeBawaan()) tampil(); })
+        .withFailureHandler(function (e) { TREN_MUAT = false; galat(e); }).getTren(TOKEN);
+    }
+    if (!siap || !TREN) return '<div class="kosong"><div class="putar"></div>Mengambil angka cabang dan tren bulanan…</div>';
+    var b = barisCakupan(), R = RING;
+    var h = '<h2>' + esc(b.jenis === 'cabang' ? b.kode + ' · ' + b.nama : b.nama) + '</h2><p class="ket">' +
+      (b.jenis === 'cabang' ? 'Wilayah ' + esc(judulKata(b.wil)) + ' · ' : '') + esc(R.labelBerjalan) +
+      ' · pilih cabang atau wilayah lain di kotak Cakupan, atau klik baris di Peta Cabang (halaman Ringkasan).</p>';
+    h += pilihCepat(b.kode);
+    h += '<div class="kpi-grid">' + kartuCabang(b) + '</div>';
+    h += trenHtml(b);
+    h += daftarHtml(b);
+    return h;
+  }
+
+  function pilihCepat(aktif) {
+    return '<div class="chip-baris">' + ['NASIONAL'].concat(META.wilayah.map(function (w) { return 'W:' + w; }))
+      .concat(META.cabang.map(function (c) { return c.kode; })).map(function (c) {
+        var label = c === 'NASIONAL' ? 'Nasional' : c.indexOf('W:') === 0 ? judulKata(c.slice(2)) : c;
+        var kode = c.indexOf('W:') === 0 ? c.slice(2) : c;
+        return '<a class="chip' + (kode === aktif ? ' aktif' : '') + '" onclick="pilihCakupan(\'' + c + '\')">' + esc(label) + '</a>';
+      }).join('') + '</div>';
+  }
+
+  function kartuCabang(b) {
+    var s = b.svc, ss = b.ssr, sp = b.spr, w = b.wo, pi = b.pi, ar = b.ar, L = RING.labelBerjalan;
+    var arTot = (ar.svcTot || 0) + (ar.prtTot || 0), arLjt = (ar.svcLjt || 0) + (ar.prtLjt || 0);
+    var x = '';
+    x += kartu('Service', 's.d. ' + esc(RING.tglService), p0(s.achUe), warnaAch(s.achUe), 'UE vs target · ' + ang(s.ue) + ' unit', [
+      'Revenue: ' + rp(s.rev) + ' · ' + tebal(0, warnaAch(s.achRev), p0(s.achRev)) + ' target',
+      ada(s.growthUe) ? 'vs ' + esc(RING.labelLy) + ': UE ' + tebal(0, warnaTum(s.growthUe), tum(s.growthUe)) + ' · revenue ' + tebal(0, warnaTum(s.growthRev), tum(s.growthRev)) : '',
+      'Bulan lalu: UE ' + p0(s.achUeBl) + ' · revenue ' + p0(s.achRevBl) + ' · YTD UE ' + p0(s.achUeYtd)
+    ], linkKatalog('SVC', 'ANALISA UE DETAIL', 'UE detail (pilih cabang di sel B4)'));
+    x += kartu('Booking SSR → UE', esc(dataPer('SSR')), p1(ss.pct), warnaSsr(ss.pct), '% booking jadi UE · ' + esc(L), [
+      'Capaian target booking ' + p0(ss.cap) + ' (' + ang(ss.book) + ' dari ' + ang(ss.tgt) + ')',
+      'Jadi UE ' + ang(ss.ue) + ' · belum jatuh tempo ' + ang(ss.bjt),
+      'Bulan lalu ' + p1(ss.pctPrev) + ' · YTD ' + p1(ss.pctYtd)
+    ], linkKatalog('SSR', 'Detail Cabang', 'Detail aktivitas (pilih cabang di sel B3)'));
+    x += sp.tgt > 0 ? kartu('Sparepart partshop', esc(dataPer('SPRB')), p1(sp.ach), warnaAch(sp.ach), 'Penjualan vs target · ' + rp(sp.dpp), [
+      'Tahun lalu ' + rp(sp.tl) + ' (' + tebal(0, warnaTum(sp.growth), tum(sp.growth)) + ')',
+      'YTD ' + rp(sp.dppYtd) + ' · ' + p1(sp.achYtd) + ' target',
+      'Margin: ' + (ada(sp.margin) ? p1(sp.margin) : 'belum tersedia')
+    ], linkKatalog('SPR', 'DASHBOARD', 'Dashboard sparepart (pilih cabang di sel B4)'))
+      : kartu('Sparepart partshop', '', '–', '', 'Bukan cabang kanal partshop', ['Target sparepart hanya untuk LTM, CKP, LMP, SMG, MGL, KBM, SDA, DPS'], '');
+    x += kartu('Posisi WO · PI · piutang', esc(dataPer('WO')), ang(w.w30), w.pct30 >= 0.3 ? 'merah' : 'kuning', 'WO &gt;30 hari · ' + p0(w.pct30) + ' dari ' + ang(w.os) + ' WO', [
+      '<a onclick="bukaDaftar(\'wo\')">WO &gt;30 hari: ' + ang(w.w30) + ' · ' + rp(w.nilai30) + '</a>',
+      '<a onclick="bukaDaftar(\'pi\')">Invoice pending: ' + ang(pi.jml) + ' · ' + rp(pi.rp) + ' (' + ang(pi.rawanJml) + ' &gt;7 hari)</a>',
+      '<a onclick="bukaDaftar(\'arsvc\')">Piutang service lewat JT: ' + p1(ar.svcPct) + ' · ' + rp(ar.svcLjt) + '</a>',
+      ar.prtTot > 0 ? '<a onclick="bukaDaftar(\'arprt\')">Piutang sparepart lewat JT: ' + p1(ar.prtPct) + ' · ' + rp(ar.prtLjt) + '</a>' : '',
+      'Total lewat JT ' + (arTot > 0 ? p1(arLjt / arTot) : '–')
+    ], '<a onclick="bukaDaftar(\'wo\')">Lihat daftar di bawah ↓</a>');
+    x += kartuStok(b);
+    return x;
+  }
+
+  function trenHtml(b) {
+    var t = TREN.tren[b.kode] || [], bb = TREN.bulanBerjalan;
+    if (!t.length) return '';
+    var tot = { ue: 0, tgtUe: 0, ueLy: 0, rev: 0, tgtRev: 0, revLy: 0, book: 0, jadi: 0, bjt: 0, tgtBook: 0, spr: 0, tgtSpr: 0, sprLy: 0 };
+    var h = '<div class="judul-baris">Tren bulanan ' + TREN.tahun + ' · ' + esc(b.nama) + '</div><div class="kartu tabel-geser"><table class="peta tren"><thead><tr>' +
+      '<th>Bulan</th><th>UE</th><th>Target UE</th><th>Ach UE</th><th>UE ' + (TREN.tahun - 1) + '</th><th>Growth UE</th>' +
+      '<th>Revenue (Rp)</th><th>Target revenue (Rp)</th><th>Ach rev</th><th>Growth rev</th>' +
+      '<th>% booking jadi UE</th><th>Capaian booking</th><th>Sparepart (Rp)</th><th>Ach sparepart</th><th>Growth sparepart</th><th>Stok akhir (Rp)</th><th>Ratio stok</th><th>Ket.</th></tr></thead><tbody>';
+    var kodeStok = kodeStokDari(b);
+    t.forEach(function (o) {
+      var lewat = o.m > bb, penuh = o.m < bb;
+      var achUe = !lewat && o.tgtUe ? o.ue / o.tgtUe : null, achRev = !lewat && o.tgtRev ? o.rev / o.tgtRev : null;
+      var gUe = !lewat && o.ueLy ? o.ue / o.ueLy - 1 : null, gRev = !lewat && o.revLy ? o.rev / o.revLy - 1 : null;
+      var pctSsr = o.adaSsr && (o.book - o.bjt) > 0 ? o.jadi / (o.book - o.bjt) : null, capSsr = o.adaSsr && o.tgtBook ? o.book / o.tgtBook : null;
+      var achSpr = o.adaSpr && o.tgtSpr ? o.spr / o.tgtSpr : null, gSpr = o.adaSpr && o.sprLy ? o.spr / o.sprLy - 1 : null;
+      if (penuh) ['ue', 'tgtUe', 'ueLy', 'rev', 'tgtRev', 'revLy'].forEach(function (k) { tot[k] += o[k]; });
+      if (o.adaSsr) ['book', 'jadi', 'bjt', 'tgtBook'].forEach(function (k) { tot[k] += o[k]; });
+      if (o.adaSpr) ['spr', 'tgtSpr', 'sprLy'].forEach(function (k) { tot[k] += o[k]; });
+      h += '<tr class="' + (o.m === bb ? 'aktif' : '') + '"><td>' + BULAN[o.m - 1] + '</td>' +
+        sel(lewat ? '' : ang(o.ue)) + sel(ang(o.tgtUe)) + sel(p0(achUe), warnaAch(achUe)) + sel(lewat ? '' : ang(o.ueLy)) + sel(tum(gUe), warnaTum(gUe)) +
+        sel(lewat ? '' : ang(o.rev)) + sel(ang(o.tgtRev)) + sel(p0(achRev), warnaAch(achRev)) + sel(tum(gRev), warnaTum(gRev)) +
+        sel(p1(pctSsr), warnaSsr(pctSsr)) + sel(p0(capSsr)) +
+        sel(o.adaSpr ? ang(o.spr) : '') + sel(p1(achSpr), warnaAch(achSpr)) + sel(tum(gSpr), warnaTum(gSpr)) +
+        (function () { var x = stokBulan(kodeStok, TREN.tahun, o.m); return sel(x ? ang(x.e) : '') + sel(x && x.o > 0 ? rasio(x.e / x.o) : ''); })() +
+        '<td class="redup">' + (o.m === bb ? 'berjalan s.d. HK ' + ang(RING.hk) : lewat ? 'belum berjalan' : '') + '</td></tr>';
+    });
+    var aU = tot.tgtUe ? tot.ue / tot.tgtUe : null, aR = tot.tgtRev ? tot.rev / tot.tgtRev : null;
+    var gU = tot.ueLy ? tot.ue / tot.ueLy - 1 : null, gR = tot.revLy ? tot.rev / tot.revLy - 1 : null;
+    var pS = (tot.book - tot.bjt) > 0 ? tot.jadi / (tot.book - tot.bjt) : null, cS = tot.tgtBook ? tot.book / tot.tgtBook : null;
+    var aS = tot.tgtSpr ? tot.spr / tot.tgtSpr : null, gS = tot.sprLy ? tot.spr / tot.sprLy - 1 : null;
+    h += '<tr class="ringkas"><td>' + (bb > 1 ? 'YTD s.d. ' + BULAN[bb - 2].slice(0, 3) : 'YTD') + '</td>' + sel(ang(tot.ue)) + sel(ang(tot.tgtUe)) + sel(p0(aU), warnaAch(aU)) + sel(ang(tot.ueLy)) + sel(tum(gU), warnaTum(gU)) +
+      sel(ang(tot.rev)) + sel(ang(tot.tgtRev)) + sel(p0(aR), warnaAch(aR)) + sel(tum(gR), warnaTum(gR)) +
+      sel(p1(pS), warnaSsr(pS)) + sel(p0(cS)) + sel(ang(tot.spr)) + sel(p1(aS), warnaAch(aS)) + sel(tum(gS), warnaTum(gS)) + sel('') + sel('') +
+      '<td class="redup">Service: bulan penuh · SSR sejak Jul · sparepart s.d. data terakhir</td></tr>';
+    h += '</tbody></table><p class="ket kecil">Ach = aktual ÷ target bulan itu. Growth = dibanding bulan yang sama ' + (TREN.tahun - 1) +
+      '. % booking jadi UE = jadi UE ÷ (booking − belum jatuh tempo). Sparepart hanya cabang kanal partshop. Stok akhir dan ratio stok (stok akhir ÷ barang keluar) mencakup semua gudang, termasuk sub-cabang.</p></div>';
+    return h;
+  }
+
+  // ---------- DAFTAR DETAIL ----------
+  var NAMA_DAFTAR = { wo: 'WO Outstanding', pi: 'Invoice pending', arsvc: 'Piutang service', arprt: 'Piutang sparepart' };
+  var TAB_SUMBER = { wo: ['WO', 'Per Cabang', 'sel B2'], pi: ['PI', 'Detail Pending', 'sel C3'], arsvc: ['AR', 'Detail Service', 'sel B5'], arprt: ['AR', 'Detail Sparepart', ''] };
+
+  function bukaDaftar(jenis) {
+    UI.tab = jenis; UI.cari = ''; UI.semua = false; UI.urut = null; UI.hal = 0;
+    UI.gulir = true;
+    if (STATE.hal !== 'cabang') { STATE.hal = 'cabang'; simpanUrl(); }
+    tampil();
+  }
+
+  function daftarHtml(b) {
+    var kunciD = UI.tab + '|' + b.kode;
+    var h = '<div id="kotakDaftar"><div class="judul-baris" id="daftar">Daftar detail · ' + esc(b.nama) + '</div><div class="kartu"><div class="tab-baris">' +
+      Object.keys(NAMA_DAFTAR).map(function (j) {
+        return '<a class="tab' + (j === UI.tab ? ' aktif' : '') + '" onclick="gantiTab(\'' + j + '\')">' + NAMA_DAFTAR[j] + '</a>';
+      }).join('') + '</div>';
+    var d = DAFTAR[kunciD];
+    if (!d) {
+      if (!DAFTAR_MUAT[kunciD]) {
+        DAFTAR_MUAT[kunciD] = true;
+        google.script.run
+          .withSuccessHandler(function (x) { DAFTAR[kunciD] = x; DAFTAR_MUAT[kunciD] = false; if (STATE.hal === 'cabang') segarkanDaftar(); })
+          .withFailureHandler(function (e) {
+            DAFTAR_MUAT[kunciD] = false;
+            var pa = pesanAkses((e && e.message) || String(e));
+            DAFTAR[kunciD] = { galat: pa.teks, url: pa.url }; if (STATE.hal === 'cabang') segarkanDaftar();
+          })
+          .getDaftar(TOKEN, UI.tab, b.kode);
+      }
+      return h + '<div id="isiDaftar"><div class="kosong"><div class="putar"></div>Membaca ' + NAMA_DAFTAR[UI.tab] + ' dari file sumber…</div></div></div></div>';
+    }
+    return h + '<div id="isiDaftar">' + isiDaftar(d) + '</div></div></div>';
+  }
+
+  function segarkanDaftar() {
+    var el = $('isiDaftar'); var b = barisCakupan();
+    var d = DAFTAR[UI.tab + '|' + b.kode];
+    if (el && d) el.innerHTML = isiDaftar(d); else tampil();
+    if (UI.gulir && $('daftar')) { UI.gulir = false; $('daftar').scrollIntoView(); }
+  }
+
+  function gantiTab(j) {
+    UI.tab = j; UI.cari = ''; UI.semua = false; UI.urut = null; UI.hal = 0;
+    var k = $('kotakDaftar');
+    if (k) k.outerHTML = daftarHtml(barisCakupan()); else tampil();
+  }
+
+  function barisTersaring(d) {
+    var q = UI.cari.toLowerCase(), sb = d.saringBawaan;
+    var rows = d.baris.filter(function (r) {
+      if (!UI.semua && sb && !(Number(r[sb.kolom]) > sb.lebihDari)) return false;
+      if (!q) return true;
+      return d.kolom.some(function (k) { return String(r[k[0]] == null ? '' : r[k[0]]).toLowerCase().indexOf(q) >= 0; });
+    });
+    var u = UI.urut || d.urut;
+    if (u) {
+      var col = u[0], arah = u[1];
+      rows.sort(function (a, c) {
+        var x = a[col], y = c[col];
+        if (typeof x === 'number' && typeof y === 'number') return (x - y) * arah;
+        return String(x).localeCompare(String(y)) * arah;
+      });
+    }
+    return rows;
+  }
+
+  function isiDaftar(d) {
+    if (d.galat) return '<div class="kartu galat"><p>' + esc(d.galat) + '</p>' + tombolMintaAkses(d.url) + '</div>';
+    var rows = barisTersaring(d), sb = d.saringBawaan;
+    var kolRp = d.kolom.filter(function (k) { return k[2] === 'rp'; }).map(function (k) { return k[0]; });
+    var jumlah = {}; kolRp.forEach(function (k) { jumlah[k] = rows.reduce(function (s, r) { return s + (Number(r[k]) || 0); }, 0); });
+    var mulai = UI.hal * PER_HAL, potong = rows.slice(mulai, mulai + PER_HAL), nHal = Math.max(1, Math.ceil(rows.length / PER_HAL));
+    var ts = TAB_SUMBER[d.jenis], linkSumber = linkKatalog(ts[0], ts[1], 'Buka tab ' + ts[1] + ' di file sumber') ;
+    var h = '<div class="alat">' +
+      '<input id="cariDaftar" type="search" placeholder="Cari no., pelanggan, nopol, status…" value="' + esc(UI.cari) + '" oninput="ubahCari(this.value)">' +
+      (sb ? '<label class="centang"><input type="checkbox" ' + (UI.semua ? 'checked' : '') + ' onchange="UI.semua=this.checked;UI.hal=0;segarkanDaftar()"> Tampilkan semua (tanpa saringan “' + esc(sb.label) + '”)</label>' : '') +
+      '<a class="tombol garis" onclick="unduhCsv()">Unduh CSV</a></div>';
+    h += '<p class="ket"><b>' + ang(rows.length) + '</b> baris' + (sb && !UI.semua ? ' · ' + esc(sb.label) : ' · semua') +
+      kolRp.filter(function (k) { return k === 'nilai' || k === 'total' || k === 'lewatJt'; }).map(function (k) {
+        var lb = d.kolom.filter(function (x) { return x[0] === k; })[0][1].replace(' (Rp)', '');
+        return ' · ' + lb + ' ' + rp(jumlah[k]);
+      }).join('') + ' · sumber: ' + esc(d.sumber) + ', dibaca ' + esc(d.dibaca) + '</p>';
+    h += '<div class="tabel-geser"><table class="peta daftar"><thead><tr>' + d.kolom.map(function (k) {
+      var u = UI.urut || d.urut, tanda = u && u[0] === k[0] ? (u[1] > 0 ? ' ▲' : ' ▼') : '';
+      return '<th class="' + (k[2] ? 'kanan' : '') + '" onclick="urutkan(\'' + k[0] + '\')">' + esc(k[1]) + tanda + '</th>';
+    }).join('') + '</tr></thead><tbody>' + potong.map(function (r) {
+      return '<tr>' + d.kolom.map(function (k) {
+        var v = r[k[0]];
+        if (k[2] === 'rp') return '<td class="ang">' + (Number(v) ? ang(v) : '–') + '</td>';
+        if (k[2] === 'n') return '<td class="ang">' + ang(v) + '</td>';
+        return '<td>' + esc(v) + '</td>';
+      }).join('') + '</tr>';
+    }).join('') + (potong.length ? '' : '<tr><td colspan="' + d.kolom.length + '" class="redup">Tidak ada baris.</td></tr>') + '</tbody></table></div>';
+    h += '<div class="halaman">' + (nHal > 1 ? '<a class="tombol garis" onclick="pindahHal(-1)">‹ Sebelumnya</a> Halaman ' + (UI.hal + 1) + ' dari ' + nHal +
+      ' <a class="tombol garis" onclick="pindahHal(1)">Berikutnya ›</a>' : '') +
+      (linkSumber ? ' <span class="kanan-auto">' + linkSumber + (ts[2] ? ' (pilih cabang di ' + ts[2] + ')' : '') + '</span>' : '') + '</div>';
+    return h;
+  }
+
+  var tundaCari = null;
+  function ubahCari(v) {
+    clearTimeout(tundaCari);
+    tundaCari = setTimeout(function () {
+      UI.cari = v; UI.hal = 0; segarkanDaftar();
+      var el = $('cariDaftar'); if (el) { el.focus(); el.setSelectionRange(v.length, v.length); }
+    }, 250);
+  }
+  function urutkan(k) {
+    var d = DAFTAR[UI.tab + '|' + barisCakupan().kode], u = UI.urut || d.urut;
+    UI.urut = [k, u && u[0] === k ? -u[1] : -1]; UI.hal = 0; segarkanDaftar();
+  }
+  function pindahHal(n) {
+    var d = DAFTAR[UI.tab + '|' + barisCakupan().kode], max = Math.ceil(barisTersaring(d).length / PER_HAL) - 1;
+    UI.hal = Math.max(0, Math.min(max, UI.hal + n)); segarkanDaftar();
+  }
+  function unduhCsv() {
+    var b = barisCakupan(), d = DAFTAR[UI.tab + '|' + b.kode]; if (!d || d.galat) return;
+    var rows = barisTersaring(d);
+    var q = function (x) { x = x == null ? '' : String(x); return /[";,\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+    var csv = '﻿' + [d.kolom.map(function (k) { return q(k[1]); }).join(';')].concat(rows.map(function (r) {
+      return d.kolom.map(function (k) { return q(r[k[0]]); }).join(';');
+    })).join('\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = NAMA_DAFTAR[d.jenis].replace(/\s+/g, '-') + '_' + b.kode + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ---------- PERIODE (v1.0): Bulan / Quarter / YTD dihitung dari angka bulanan ----------
+  var RING_ASLI = null, LAP_ASLI = null, PERIODE_CACHE = {};
+  var NAMA_BLN3 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+  function periodeBawaan() { return (!STATE.p || STATE.p === META.periode[0]) && (STATE.j || 'Bulan') === 'Bulan'; }
+
+  /** Pilih RING/LAP sesuai periode. Mengembalikan false bila data bulanan belum siap. */
+  function aturPeriode() {
+    if (RING && !RING._kustom) RING_ASLI = RING;
+    if (LAP && !LAP._kustom) LAP_ASLI = LAP;
+    if (periodeBawaan()) { if (RING_ASLI) RING = RING_ASLI; if (LAP_ASLI) LAP = LAP_ASLI; return true; }
+    if (!TREN || !RING_ASLI || !LAP_ASLI) {
+      if (!TREN && !TREN_MUAT) {
+        TREN_MUAT = true;
+        google.script.run.withSuccessHandler(function (t) { TREN = t; TREN_MUAT = false; tampil(); })
+          .withFailureHandler(function (e) { TREN_MUAT = false; galat(e); }).getTren(TOKEN);
+      }
+      if (!LAP_ASLI) pastikanLap();
+      if (!RING_ASLI) pastikanRing(function () { tampil(); });
+      return false;
+    }
+    var k = STATE.p + '|' + STATE.j;
+    if (!PERIODE_CACHE[k]) PERIODE_CACHE[k] = bangunPeriode();
+    RING = PERIODE_CACHE[k].ring; LAP = PERIODE_CACHE[k].lap;
+    return true;
+  }
+
+  function bulanPilihan() {
+    var lb = STATE.p && STATE.p !== META.periode[0] ? STATE.p : '';
+    if (lb) {
+      var nama = lb.split(' ')[0], th = Number(lb.split(' ')[1]);
+      var i = BULAN.indexOf(nama);
+      if (i >= 0 && th) return { y: th, m: i + 1 };
+    }
+    return { y: TREN.tahun, m: TREN.bulanBerjalan };
+  }
+
+  function daftarBulan(jenis, y, m) {
+    var a = jenis === 'YTD' ? 1 : jenis === 'Quarter' ? Math.floor((m - 1) / 3) * 3 + 1 : m, out = [];
+    for (var i = a; i <= m; i++) out.push({ y: y, m: i });
+    return out;
+  }
+  function geserTahun(bs, d) { return bs.map(function (b) { return { y: b.y + d, m: b.m }; }); }
+  function periodeLalu(jenis, y, m) {
+    if (jenis === 'YTD') return [];
+    if (jenis === 'Quarter') {
+      var q0 = Math.floor((m - 1) / 3) * 3 + 1, py = y, pm = q0 - 1;
+      if (pm < 1) { pm = 12; py = y - 1; }
+      var n = m - q0 + 1, awal = pm - 2;   // kuartal lalu, sebanyak bulan yang sudah berjalan di kuartal ini
+      var out = []; for (var i = 0; i < n; i++) out.push({ y: py, m: awal + i }); return out;
+    }
+    return m > 1 ? [{ y: y, m: m - 1 }] : [{ y: y - 1, m: 12 }];
+  }
+  function labelBs(bs, jenis) {
+    if (!bs.length) return '–';
+    var a = bs[0], z = bs[bs.length - 1];
+    if (bs.length === 1) return BULAN[a.m - 1] + ' ' + a.y;
+    var rentang = NAMA_BLN3[a.m - 1] + '–' + NAMA_BLN3[z.m - 1] + ' ' + z.y;
+    return jenis === 'Quarter' ? 'Q' + Math.ceil(z.m / 3) + ' ' + z.y + ' (' + rentang + ')' : jenis === 'YTD' ? 'YTD ' + rentang : rentang;
+  }
+
+  /** Faktor prorata bulan berjalan: target bulan itu, dan angka tahun lalu bulan yang sama, dikali faktor ini. */
+  function faktorProrata(jenis, y, m, tahunLalu) {
+    var p = (RING_ASLI.prorata || {})[jenis] || {};
+    var yy = tahunLalu ? y + 1 : y;
+    if (p.y === yy && p.m === m && ada(p.f) && p.f > 0 && p.f < 1) return p.f;
+    if (jenis === 'svc' && !RING_ASLI.prorata && yy === TREN.tahun && m === TREN.bulanBerjalan && RING_ASLI.hkBulan) return RING_ASLI.hk / RING_ASLI.hkBulan;
+    return 1;
+  }
+  function adaProrata(bs) {
+    return bs.some(function (b) { return faktorProrata('svc', b.y, b.m) < 1 || faktorProrata('spr', b.y, b.m) < 1; });
+  }
+
+  /** Jumlahkan angka bulanan satu kunci (cabang/wilayah/nasional) untuk daftar bulan.
+   *  tahunLalu = true: angka pembanding tahun lalu; bulan yang sejajar dengan bulan berjalan ikut diprorata. */
+  function jumlahBulan(kode, bs, tahunLalu) {
+    var B = (TREN.bulanan || {})[kode] || {}, t = { ue: 0, tgtUe: 0, rev: 0, tgtRev: 0, jasa: 0, part: 0, adaSvc: false,
+      book: 0, jadi: 0, bjt: 0, tgtBook: 0, adaSsr: false, spr: 0, tgtSpr: 0, lk: 0, dppLk: 0, tgtLk: 0, diskonRp: 0, faktur: 0,
+      partshop: 0, adaSpr: false, lkLengkap: true, vin: 0, adaVin: false, nBulan: bs.length, tgtUePenuh: 0, tgtRevPenuh: 0, tgtSprPenuh: 0, tgtBookPenuh: 0 };
+    bs.forEach(function (b) {
+      var o = (B[b.y] || [])[b.m - 1]; if (!o) { t.lkLengkap = false; return; }
+      var fs = faktorProrata('svc', b.y, b.m, tahunLalu), fp = faktorProrata('spr', b.y, b.m, tahunLalu);
+      // bulan berjalan: target diprorata; tahun lalu: aktual diprorata (bagian bulan yang sama)
+      var as = tahunLalu ? fs : 1, ap = tahunLalu ? fp : 1, ts = tahunLalu ? 1 : fs, tp = tahunLalu ? 1 : fp;
+      t.ue += o.ue * as; t.tgtUe += o.tgtUe * ts; t.rev += o.rev * as; t.tgtRev += o.tgtRev * ts; t.jasa += o.jasa * as; t.part += o.part * as; t.adaSvc = t.adaSvc || o.adaSvc;
+      t.book += o.book; t.jadi += o.jadi; t.bjt += o.bjt; t.tgtBook += o.tgtBook; t.adaSsr = t.adaSsr || o.adaSsr;
+      t.spr += o.spr * ap; t.tgtSpr += o.tgtSpr * tp; t.adaSpr = t.adaSpr || o.adaSpr;
+      t.tgtUePenuh += o.tgtUe; t.tgtRevPenuh += o.tgtRev; t.tgtSprPenuh += o.tgtSpr; t.tgtBookPenuh += fs > 0 && fs < 1 ? o.tgtBook / fs : o.tgtBook;
+      if (o.adaSpr && !o.adaLk) t.lkLengkap = false;
+      t.lk += o.lk; t.dppLk += o.dppLk; t.tgtLk += o.tgtLk * tp; t.diskonRp += o.diskonRp; t.faktur += o.faktur; t.partshop = bs.length === 1 ? o.partshop : null;
+      t.vin += o.vin * as; t.adaVin = t.adaVin || o.adaVin;
+    });
+    return t;
+  }
+  function bagi(a, b) { return ada(a) && ada(b) && b ? a / b : null; }
+  function naik(a, b) { return ada(a) && ada(b) && b ? a / b - 1 : null; }
+
+  /** Posisi WO/PI/piutang: akhir periode dari RIWAYAT bila periode sudah lewat, selain itu posisi saat ini. */
+  function posisiPeriode(bs) {
+    var z = bs[bs.length - 1], kini = { y: TREN.tahun, m: TREN.bulanBerjalan };
+    var lewat = z.y < kini.y || (z.y === kini.y && z.m < kini.m);
+    if (!lewat) return { label: 'posisi saat ini', ambil: null };
+    var awalan = z.y + '-' + ('0' + z.m).slice(-2), tg = LAP_ASLI.riwayat.tanggal, idx = -1;
+    tg.forEach(function (t, i) { if (t.slice(0, 7) === awalan) idx = i; });
+    if (idx < 0) return { label: 'riwayat akhir ' + BULAN[z.m - 1] + ' belum tercatat (riwayat mulai 24 Nov 2026)', kosong: true };
+    var S = LAP_ASLI.riwayat.seri;
+    return { label: 'akhir ' + BULAN[z.m - 1] + ' (' + tg[idx] + ')', ambil: function (metrik, kodes) {
+      var s = null; kodes.forEach(function (k) { var v = ((S[metrik] || {})[k] || [])[idx]; if (ada(v)) s = (s || 0) + v; }); return s;
+    } };
+  }
+
+  function bangunPeriode() {
+    var jenis = STATE.j || 'Bulan', pil = bulanPilihan();
+    var bs = daftarBulan(jenis, pil.y, pil.m), bsLy = geserTahun(bs, -1), bsLalu = periodeLalu(jenis, pil.y, pil.m);
+    var ytd = daftarBulan('YTD', pil.y, pil.m), ytdLy = geserTahun(ytd, -1);
+    var pos = posisiPeriode(bs);
+    var cabangDari = function (b) {
+      if (b.jenis === 'cabang') return [b.kode];
+      return RING_ASLI.baris.filter(function (r) { return r.jenis === 'cabang' && (b.jenis === 'nasional' || r.wil === b.kode); }).map(function (r) { return r.kode; });
+    };
+    var pr = RING_ASLI.prorata || {}, prorataInfo = '';
+    var semuaBulan = ytd.concat(bs);
+    if (semuaBulan.some(function (b) { return faktorProrata('svc', b.y, b.m) < 1 || faktorProrata('spr', b.y, b.m) < 1; })) {
+      prorataInfo = 'Bulan berjalan baru sebagian: target dan angka tahun lalu bulan itu diprorata (service ' +
+        Math.round((pr.svc && pr.svc.f || 1) * 1000) / 10 + '%, sparepart ' + Math.round((pr.spr && pr.spr.f || 1) * 1000) / 10 + '% dari sebulan), sehingga perbandingan setara.';
+    }
+    var ring = { _kustom: true, berjalan: adaProrata(bs), satuBulan: bs.length === 1, prorataInfo: prorataInfo, dibaca: TREN.dibaca, labelBerjalan: labelBs(bs, jenis), labelLy: labelBs(bsLy, jenis), labelLalu: labelBs(bsLalu, jenis),
+      labelPeriode: labelBs(bs, jenis), hk: null, hkBulan: null, tglService: RING_ASLI.tglService, arBatas: RING_ASLI.arBatas, posisiLabel: pos.label, baris: [] };
+    var lap = { _kustom: true, dibaca: TREN.dibaca, labelPeriode: labelBs(bs, jenis), labelLy: labelBs(bsLy, jenis), labelLalu: labelBs(bsLalu, jenis),
+      labelYtd: labelBs(ytd, 'YTD'), labelMargin: labelBs(bs, jenis), riwayat: LAP_ASLI.riwayat, baris: [] };
+
+    RING_ASLI.baris.forEach(function (b0) {
+      var k = b0.kode, P = jumlahBulan(k, bs), L = jumlahBulan(k, bsLy, true), Q = bsLalu.length ? jumlahBulan(k, bsLalu) : null;
+      var Y = jumlahBulan(k, ytd), YL = jumlahBulan(k, ytdLy, true);
+      var ssrYtd = jumlahBulan(k, ytd.filter(function (x) { return x.y === pil.y; }));
+      var pctSsr = function (t) { return t && t.adaSsr && (t.book - t.bjt) > 0 ? t.jadi / (t.book - t.bjt) : null; };
+      var marginP = P.lkLengkap && P.dppLk ? P.lk / P.dppLk : null;
+      var svc = {
+        ue: P.adaSvc ? P.ue : null, tgtUe: P.tgtUe || null, achUe: bagi(P.ue, P.tgtUe), rev: P.adaSvc ? P.rev : null, tgtRev: P.tgtRev || null, achRev: bagi(P.rev, P.tgtRev),
+        ueLy: L.adaSvc ? L.ue : null, growthUe: L.adaSvc ? naik(P.ue, L.ue) : null, revLy: L.adaSvc ? L.rev : null, growthRev: L.adaSvc ? naik(P.rev, L.rev) : null,
+        uePrev: Q && Q.adaSvc ? Q.ue : null, revPrev: Q && Q.adaSvc ? Q.rev : null, achUeBl: Q ? bagi(Q.ue, Q.tgtUe) : null, achRevBl: Q ? bagi(Q.rev, Q.tgtRev) : null,
+        achUeYtd: bagi(Y.ue, Y.tgtUe), achRevYtd: bagi(Y.rev, Y.tgtRev), proyUe: null,
+        tgtUePenuh: P.tgtUePenuh || null, tgtRevPenuh: P.tgtRevPenuh || null
+      };
+      var ssr = { book: P.adaSsr ? P.book : null, ue: P.adaSsr ? P.jadi : null, bjt: P.adaSsr ? P.bjt : null, pct: pctSsr(P), tgt: P.adaSsr ? P.tgtBook : null,
+        cap: P.adaSsr ? bagi(P.book, P.tgtBook) : null, pctPrev: pctSsr(Q), pctYtd: pctSsr(ssrYtd), tgtPenuh: P.adaSsr ? P.tgtBookPenuh : null };
+      var spr = { dpp: P.adaSpr ? P.spr : null, tgt: P.tgtSpr, ach: bagi(P.spr, P.tgtSpr), margin: marginP, tl: L.adaSpr ? L.spr : null, growth: L.adaSpr ? naik(P.spr, L.spr) : null,
+        dppYtd: Y.adaSpr ? Y.spr : null, achYtd: bagi(Y.spr, Y.tgtSpr), tgtPenuh: P.tgtSprPenuh || null };
+      var vin = { per: P.adaVin ? P.vin : null, ly: L.adaVin ? L.vin : null, yoy: L.adaVin ? naik(P.vin, L.vin) : null, prev: Q && Q.adaVin ? Q.vin : null,
+        mom: Q && Q.adaVin ? naik(P.vin, Q.vin) : null, ytd: Y.adaVin ? Y.vin : null, ytdLy: YL.adaVin ? YL.vin : null, ytdYoy: YL.adaVin ? naik(Y.vin, YL.vin) : null };
+      // posisi
+      var wo = b0.wo, pi = b0.pi, ar = b0.ar;
+      if (pos.kosong) {
+        wo = { os: null, w30: null, pct30: null, nilai30: null, atpm: null, tindakan: null, w360: null };
+        pi = { jml: null, rp: null, apprJml: null, apprRp: null, rawanJml: null, rawanRp: null, lamaJml: null, dpJml: null, dpRp: null };
+        ar = { svcTot: null, svcLjt: null, svcPct: null, svcStatus: '', svc60: null, prtTot: null, prtLjt: null, prtPct: null, prtStatus: '', prt60: null };
+      } else if (pos.ambil) {
+        var kc = b0.jenis === 'nasional' ? ['NASIONAL'] : cabangDari(b0), g = pos.ambil;
+        var os = g('WO_OS', kc), w30 = g('WO_30', kc), st = g('AR_SVC_TOT', kc), sl = g('AR_SVC_LJT', kc), pt = g('AR_PRT_TOT', kc), pl = g('AR_PRT_LJT', kc);
+        var stat = function (x) { return !ada(x) ? '' : x < RING_ASLI.arBatas.waspada ? 'Aman' : x < RING_ASLI.arBatas.kritis ? 'Waspada' : 'Kritis'; };
+        wo = { os: os, w30: w30, pct30: bagi(w30, os), nilai30: g('WO_NILAI30', kc), atpm: null, tindakan: null, w360: null };
+        pi = { jml: g('PI_JML', kc), rp: g('PI_RP', kc), apprJml: null, apprRp: g('PI_APPR_RP', kc), rawanJml: g('PI_RAWAN_JML', kc), rawanRp: null, lamaJml: null, dpJml: null, dpRp: null };
+        ar = { svcTot: st, svcLjt: sl, svcPct: bagi(sl, st), svcStatus: stat(bagi(sl, st)), svc60: null, prtTot: pt, prtLjt: pl, prtPct: bagi(pl, pt), prtStatus: stat(bagi(pl, pt)), prt60: null };
+      }
+      ring.baris.push({ kode: k, nama: b0.nama, wil: b0.wil, jenis: b0.jenis, svc: svc, ssr: ssr, spr: spr, wo: wo, pi: pi, ar: ar, vin: vin });
+
+      lap.baris.push({ kode: k, nama: b0.nama, wil: b0.wil, jenis: b0.jenis,
+        svc: { ue: svc.ue, achUe: svc.achUe, yoyUe: svc.growthUe, rev: svc.rev, achRev: svc.achRev, yoyRev: svc.growthRev,
+          jasa: P.adaSvc ? P.jasa : null, yoyJasa: L.adaSvc ? naik(P.jasa, L.jasa) : null, part: P.adaSvc ? P.part : null, yoyPart: L.adaSvc ? naik(P.part, L.part) : null,
+          revpu: bagi(P.rev, P.ue), vin: vin.per, yoyVin: vin.yoy,
+          ueYtd: Y.ue, achUeYtd: bagi(Y.ue, Y.tgtUe), yoyUeYtd: naik(Y.ue, YL.ue), revYtd: Y.rev, achRevYtd: bagi(Y.rev, Y.tgtRev), yoyRevYtd: naik(Y.rev, YL.rev),
+          jasaYtd: Y.jasa, yoyJasaYtd: naik(Y.jasa, YL.jasa), partYtd: Y.part, yoyPartYtd: naik(Y.part, YL.part), revpuYtd: bagi(Y.rev, Y.ue), vinYtd: vin.ytd, yoyVinYtd: vin.ytdYoy },
+        spr: { dpp: spr.dpp, tgt: P.tgtSpr, ach: spr.ach, prev: Q && Q.adaSpr ? Q.spr : null, mom: Q && Q.adaSpr ? naik(P.spr, Q.spr) : null, tl: spr.tl, yoy: spr.growth,
+          dppYtd: spr.dppYtd, tgtYtd: Y.tgtSpr, achYtd: spr.achYtd, tlYtd: YL.adaSpr ? YL.spr : null, yoyYtd: YL.adaSpr ? naik(Y.spr, YL.spr) : null,
+          lk: P.lkLengkap ? P.lk : null, margin: marginP, tgtMargin: P.lkLengkap ? bagi(P.tgtLk, P.tgtSpr) : null, marginYtd: Y.lkLengkap && Y.dppLk ? Y.lk / Y.dppLk : null,
+          diskon: P.lkLengkap ? bagi(P.diskonRp, P.spr) : null, faktur: P.faktur || null, partshop: b0.jenis === 'cabang' ? (P.partshop || null) : null },
+        ssr: { book: ssr.book, ue: ssr.ue, bjt: ssr.bjt, pct: ssr.pct, tgt: ssr.tgt, cap: ssr.cap, pctYtd: ssr.pctYtd, capYtd: bagi(ssrYtd.book, ssrYtd.tgtBook) } });
+    });
+    lap.marginKosong = lap.baris.some(function (b) { return b.jenis === 'nasional' && !ada(b.spr.margin); });
+    return { ring: ring, lap: lap };
+  }
+
+  // ---------- LIHAT DI WEB (v1.1) ----------
+  var TABWEB = {}, PANEL = { i: null, cari: '', cabang: false, urut: null, hal: 0 };
+  var PER_HAL_TAB = 200;
+  // tab yang bergantung pada sel pilih cabang di spreadsheet: "Lihat di web" diarahkan ke fitur web app yang setara
+  var ALIH_WEB = {
+    'WO|Per Cabang': function () { bukaDaftar('wo'); }, 'PI|Detail Pending': function () { bukaDaftar('pi'); },
+    'AR|Detail Service': function () { bukaDaftar('arsvc'); }, 'AR|Detail Sparepart': function () { bukaDaftar('arprt'); },
+    'SVC|ANALISA UE DETAIL': function () { bukaHal('cabang'); }, 'SVC|TREN': function () { bukaHal('cabang'); },
+    'SSR|Detail Cabang': function () { bukaHal('cabang'); }, 'SPR|DASHBOARD': function () { bukaHal('sparepart'); }
+  };
+  // pindah halaman web app (nama beda dari pindahHal(n) = pindah halaman daftar)
+  function bukaHal(h) { tutupPanel(); STATE.hal = h; simpanUrl(); tampil(); window.scrollTo(0, 0); }
+
+  function lihatWeb(i) {
+    var k = META.katalog[i]; if (!k) return;
+    var alih = ALIH_WEB[k.kode + '|' + k.tab];
+    if (alih) { tutupPanel(); alih(); return; }
+    PANEL = { i: i, cari: '', cabang: STATE.c !== 'NASIONAL', urut: null, hal: 0 };
+    bukaPanel();
+    if (TABWEB[i]) { isiPanel(); return; }
+    $('panelIsi').innerHTML = '<div class="kosong"><div class="putar"></div>Membaca tab ' + esc(k.tab) + ' dari file sumber…</div>';
+    google.script.run
+      .withSuccessHandler(function (d) { TABWEB[i] = d; if (PANEL.i === i) isiPanel(); })
+      .withFailureHandler(function (e) {
+        var pa = pesanAkses((e && e.message) || String(e));
+        if (PANEL.i === i) $('panelIsi').innerHTML = '<div class="kartu galat"><p>' + esc(pa.teks) + '</p>' + (pa.url ? tombolMintaAkses(pa.url) : '<p>' + tombolSpreadsheet(k) + '</p>') + '</div>';
+      }).getTabWeb(TOKEN, i);
+  }
+
+  function tombolSpreadsheet(k) { return k.url ? '<a class="tombol garis" target="_blank" href="' + esc(k.url) + '">Buka spreadsheet ↗</a>' : ''; }
+
+  function bukaPanel() {
+    var k = META.katalog[PANEL.i];
+    $('panel').hidden = false; document.body.classList.add('panel-buka');
+    $('panelJudul').innerHTML = '<div><div class="panel-tab">' + esc(k.tab) + '</div><div class="panel-sub">' + esc(NAMA_AREA[k.kode] || k.kode) + ' · ' + esc(k.isi) + (k.kode === 'SPR' ? ' · data tab ' + (sprTertinggal() ? '<b>' + esc(dataPer('SPR')) + '</b>' : esc(dataPer('SPR'))) : '') + '</div></div>';
+    $('panelAksi').innerHTML = tombolSpreadsheet(k) + ' <a class="tombol garis" onclick="unduhCsvTab()">Unduh CSV</a> <a class="tombol" onclick="tutupPanel()">Tutup ✕</a>';
+  }
+  function tutupPanel() { if ($('panel')) { $('panel').hidden = true; document.body.classList.remove('panel-buka'); } PANEL.i = null; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutupPanel(); });
+
+  function angkaTeks(s) {
+    var t = String(s).replace(/Rp|\s|%/g, '');
+    var neg = /^\(.*\)$/.test(t); t = t.replace(/[()]/g, '');
+    var n;
+    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) n = Number(t.replace(/\./g, '').replace(',', '.'));
+    else if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) n = Number(t.replace(/,/g, ''));
+    else if (/^-?\d+,\d+$/.test(t)) n = Number(t.replace(',', '.'));
+    else if (/^-?\d+(\.\d+)?$/.test(t)) n = Number(t);
+    else return null;
+    return neg ? -n : n;
+  }
+
+  function cocokCabang(r) {
+    var kode = kodeCakupan(), nama = (META.cabang.filter(function (c) { return c.kode === kode; })[0] || {}).nama;
+    var wil = STATE.c.indexOf('W:') === 0;
+    var cab = wil ? META.cabang.filter(function (c) { return c.wilayah === kode; }) : META.cabang.filter(function (c) { return c.kode === kode; });
+    var token = [kode].concat(cab.map(function (c) { return c.kode; }));
+    var dms = cab.map(function (c) { return String(c.dms || ''); }).filter(String);   // kode DMS hanya dalam bentuk 310:SMG
+    // cabang kecil ikut induknya (mis. DMK, 311 → SMG)
+    (META.subCabang || []).forEach(function (sc) { if (cab.some(function (c) { return c.kode === sc.induk; })) token.push(sc.kode); });
+    var nm = wil ? META.cabang.filter(function (c) { return c.wilayah === kode; }).map(function (c) { return c.nama.toUpperCase(); }) : (nama ? [nama.toUpperCase()] : []);
+    return r.some(function (x) {
+      var u = String(x).toUpperCase().trim();
+      if (!u) return false;
+      if (token.some(function (t) { return u === t || u.split(':')[1] === t || u.indexOf(t + ' ·') === 0 || u.indexOf(t + ' -') === 0 || u.indexOf(t + ' (') === 0; })) return true;
+      if (u.indexOf(':') > 0 && dms.indexOf(u.split(':')[0]) >= 0) return true;
+      return nm.some(function (n) { return u === n || u.indexOf(n) === 0 && u.length < n.length + 4; });
+    });
+  }
+
+  function barisTab(d) {
+    var q = PANEL.cari.toLowerCase();
+    var rows = d.baris.filter(function (r) {
+      if (PANEL.cabang && d._adaCabang && STATE.c !== 'NASIONAL' && !cocokCabang(r)) return false;
+      return !q || r.some(function (x) { return String(x).toLowerCase().indexOf(q) >= 0; });
+    });
+    if (PANEL.urut) {
+      var c = PANEL.urut[0], a = PANEL.urut[1];
+      rows = rows.slice().sort(function (x, y) {
+        var nx = angkaTeks(x[c]), ny = angkaTeks(y[c]);
+        if (nx !== null && ny !== null) return (nx - ny) * a;
+        if (nx !== null) return -1; if (ny !== null) return 1;
+        return String(x[c]).localeCompare(String(y[c])) * a;
+      });
+    }
+    return rows;
+  }
+
+  function isiPanel() {
+    var d = TABWEB[PANEL.i]; if (!d) return;
+    d._adaCabang = STATE.c !== 'NASIONAL' && d.baris.some(cocokCabang);   // saringan cabang hanya aktif bila ada baris yang cocok
+    var rows = barisTab(d), nHal = Math.max(1, Math.ceil(rows.length / PER_HAL_TAB));
+    if (PANEL.hal >= nHal) PANEL.hal = nHal - 1;
+    var potong = rows.slice(PANEL.hal * PER_HAL_TAB, (PANEL.hal + 1) * PER_HAL_TAB);
+    var adaFilterCabang = d._adaCabang;
+    var h = d.pengantar.length ? '<div class="pengantar">' + d.pengantar.slice(0, 4).map(esc).join('<br>') + '</div>' : '';
+    h += '<div class="alat"><input id="cariTab" type="search" placeholder="Cari di tab ini…" value="' + esc(PANEL.cari) + '" oninput="ubahCariTab(this.value)">' +
+      (adaFilterCabang ? '<label class="centang"><input type="checkbox" ' + (PANEL.cabang ? 'checked' : '') + ' onchange="PANEL.cabang=this.checked;PANEL.hal=0;isiPanel()"> Hanya baris ' + esc(labelCakupan()) + '</label>' : '') +
+      '</div>';
+    h += '<p class="ket">' + ang(rows.length) + ' dari ' + ang(d.baris.length) + ' baris · ' + esc(d.file) + ' › ' + esc(d.namaTab) + ' · dibaca ' + esc(d.dibaca) +
+      ' · tampilan hanya baca; warna, grafik, dan rumus tidak ikut' + (d.terpotong ? ' · <b>tab ini besar, hanya 5.000 baris × 40 kolom pertama yang dibaca</b>' : '') + '</p>';
+    h += '<div class="tabel-geser panel-tabel"><table class="peta daftar"><thead><tr>' + d.kepala.map(function (x, c) {
+      var u = PANEL.urut && PANEL.urut[0] === c ? (PANEL.urut[1] > 0 ? ' ▲' : ' ▼') : '';
+      return '<th onclick="urutTab(' + c + ')">' + esc(x || ' ') + u + '</th>';
+    }).join('') + '</tr></thead><tbody>' + potong.map(function (r) {
+      return '<tr>' + d.kepala.map(function (_, c) {
+        var v = r[c] == null ? '' : r[c];
+        return '<td' + (angkaTeks(v) !== null ? ' class="ang"' : '') + '>' + esc(v) + '</td>';
+      }).join('') + '</tr>';
+    }).join('') + (potong.length ? '' : '<tr><td colspan="' + Math.max(1, d.kepala.length) + '" class="redup">Tidak ada baris.</td></tr>') + '</tbody></table></div>';
+    if (nHal > 1) h += '<div class="halaman"><a class="tombol garis" onclick="halTab(-1)">‹ Sebelumnya</a> Halaman ' + (PANEL.hal + 1) + ' dari ' + nHal + ' <a class="tombol garis" onclick="halTab(1)">Berikutnya ›</a></div>';
+    $('panelIsi').innerHTML = h;
+  }
+
+  var tundaCariTab = null;
+  function ubahCariTab(v) {
+    clearTimeout(tundaCariTab);
+    tundaCariTab = setTimeout(function () { PANEL.cari = v; PANEL.hal = 0; isiPanel(); var el = $('cariTab'); if (el) { el.focus(); el.setSelectionRange(v.length, v.length); } }, 250);
+  }
+  function urutTab(c) { PANEL.urut = [c, PANEL.urut && PANEL.urut[0] === c ? -PANEL.urut[1] : -1]; PANEL.hal = 0; isiPanel(); }
+  function halTab(n) { PANEL.hal = Math.max(0, PANEL.hal + n); isiPanel(); }
+  function unduhCsvTab() {
+    var d = TABWEB[PANEL.i]; if (!d) return;
+    var q = function (x) { x = x == null ? '' : String(x); return /[";,\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+    var csv = '﻿' + [d.kepala.map(q).join(';')].concat(barisTab(d).map(function (r) { return d.kepala.map(function (_, c) { return q(r[c]); }).join(';'); })).join('\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = (d.kode + '_' + d.tab).replace(/[^\w-]+/g, '_') + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ---------- LAPORAN (v0.4): Service, Sparepart, Booking & Posisi ----------
+  var LAP = null, LAP_MUAT = false;
+  var RW = { metrik: 'WO_30' };
+
+  function pastikanLap() {
+    if (LAP) return true;
+    if (!LAP_MUAT) {
+      LAP_MUAT = true;
+      google.script.run.withSuccessHandler(function (x) { LAP = x; LAP_MUAT = false; if (['service', 'sparepart', 'posisi'].indexOf(STATE.hal) >= 0 || !periodeBawaan()) tampil(); })
+        .withFailureHandler(function (e) { LAP_MUAT = false; galat(e); }).getLaporan(TOKEN);
+    }
+    return false;
+  }
+
+  function bukaCabang(c) { STATE.c = c; $('fCakupan').value = c; STATE.hal = 'cabang'; simpanUrl(); tampil(); }
+
+  function barisLap(b, sel_) {
+    var kode = kodeCakupan(), nilaiC = b.jenis === 'wilayah' ? 'W:' + b.kode : b.kode;
+    return '<tr class="' + (b.jenis !== 'cabang' ? 'ringkas ' : '') + (b.kode === kodeAktifLap(kode) ? 'aktif' : '') +
+      '" onclick="bukaCabang(\'' + nilaiC + '\')" title="Buka halaman cabang"><td>' + esc(b.jenis === 'cabang' ? b.kode + ' · ' + b.nama : b.nama) + '</td>' + sel_ + '</tr>';
+  }
+  function kodeAktifLap(k) { return k; }
+
+  function judulLap(nama) {
+    return '<h2>' + nama + ' · ' + esc(LAP.labelPeriode) + '</h2><p class="ket">' + (LAP._kustom ? 'Periode pilihan ' + esc(LAP.labelPeriode) + ', dihitung dari angka bulanan'
+      : 'Periode laporan ' + esc(LAP.labelPeriode) + ' (sama dengan laporan bulanan PDF)') + ' · dibandingkan ' + esc(LAP.labelLy) + ' · angka dibaca ' + esc(LAP.dibaca) +
+      ' · klik baris untuk membuka halaman cabang.</p>';
+  }
+
+  function ytdLabel() { if (LAP.labelYtd) return LAP.labelYtd; var p = LAP.labelPeriode.split(' '); return 'YTD Jan–' + (p[0] || '').slice(0, 3) + ' ' + (p[1] || ''); }
+
+  function halService() {
+    if (!pastikanLap()) return '<div class="kosong"><div class="putar"></div>Mengambil laporan service…</div>';
+    var h = judulLap('Service per cabang');
+    var kepala = '<tr><th>Cabang</th><th>UE</th><th>Ach UE</th><th>YoY UE</th><th>VIN</th><th>YoY VIN</th><th>Revenue (Rp)</th><th>Ach rev</th><th>YoY rev</th>' +
+      '<th>Jasa (Rp)</th><th>YoY jasa</th><th>Part (Rp)</th><th>YoY part</th><th>Rev/unit (Rp)</th></tr>';
+    var t1 = '', t2 = '';
+    LAP.baris.forEach(function (b) {
+      var s = b.svc;
+      t1 += barisLap(b, sel(ang(s.ue)) + sel(p0(s.achUe), warnaAch(s.achUe)) + sel(tum(s.yoyUe), warnaTum(s.yoyUe)) + sel(ang(s.vin)) + sel(tum(s.yoyVin), warnaTum(s.yoyVin)) +
+        sel(ang(s.rev)) + sel(p0(s.achRev), warnaAch(s.achRev)) + sel(tum(s.yoyRev), warnaTum(s.yoyRev)) + sel(ang(s.jasa)) + sel(tum(s.yoyJasa), warnaTum(s.yoyJasa)) +
+        sel(ang(s.part)) + sel(tum(s.yoyPart), warnaTum(s.yoyPart)) + sel(ang(s.revpu)));
+      t2 += barisLap(b, sel(ang(s.ueYtd)) + sel(p0(s.achUeYtd), warnaAch(s.achUeYtd)) + sel(tum(s.yoyUeYtd), warnaTum(s.yoyUeYtd)) + sel(ang(s.vinYtd)) + sel(tum(s.yoyVinYtd), warnaTum(s.yoyVinYtd)) +
+        sel(ang(s.revYtd)) + sel(p0(s.achRevYtd), warnaAch(s.achRevYtd)) + sel(tum(s.yoyRevYtd), warnaTum(s.yoyRevYtd)) + sel(ang(s.jasaYtd)) + sel(tum(s.yoyJasaYtd), warnaTum(s.yoyJasaYtd)) +
+        sel(ang(s.partYtd)) + sel(tum(s.yoyPartYtd), warnaTum(s.yoyPartYtd)) + sel(ang(s.revpuYtd)));
+    });
+    h += '<div class="judul-baris">Service · ' + esc(LAP.labelPeriode) + '</div><div class="kartu tabel-geser"><table class="peta"><thead>' + kepala + '</thead><tbody>' + t1 + '</tbody></table></div>';
+    h += '<div class="judul-baris">Service · ' + esc(ytdLabel()) + '</div><div class="kartu tabel-geser"><table class="peta"><thead>' + kepala + '</thead><tbody>' + t2 + '</tbody></table></div>';
+    h += '<p class="ket kecil">UE = unit entry tanpa PDI. Revenue = DPP termasuk PDI (jasa, part, dan lainnya: oli, chemical, sublet). Rev/unit = revenue ÷ UE. ' +
+      'Jasa dan part dibandingkan dengan tahun lalu (bukan target) karena pembagian di file target berbeda. VIN = kendaraan unik yang servis, tanpa PDI. ' +
+      'Sumber: BRA Service Performance Analytics dan BRA VIN2VIN 2026.</p>';
+    return h;
+  }
+
+  function halSparepart() {
+    if (!pastikanLap()) return '<div class="kosong"><div class="putar"></div>Mengambil laporan sparepart…</div>';
+    var rows = LAP.baris.filter(function (b) { return b.spr.tgt > 0 || b.spr.dpp > 0; });
+    var h = judulLap('Sparepart partshop');
+    var t1 = '', t2 = '', t3 = '';
+    var totYtd = (rows.filter(function (b) { return b.jenis === 'nasional'; })[0] || {}).spr;
+    rows.forEach(function (b) {
+      var s = b.spr, selisih = ada(s.dppYtd) && ada(s.tgtYtd) ? s.dppYtd - s.tgtYtd : null;
+      t1 += barisLap(b, sel(ang(s.dpp)) + sel(ang(s.tgt)) + sel(p1(s.ach), warnaAch(s.ach)) + sel(ang(s.prev)) + sel(tum(s.mom), warnaTum(s.mom)) +
+        sel(ang(s.tl)) + sel(tum(s.yoy), warnaTum(s.yoy)));
+      t2 += barisLap(b, sel(ang(s.dppYtd)) + sel(ang(s.tgtYtd)) + sel(p1(s.achYtd), warnaAch(s.achYtd)) + sel(ang(s.tlYtd)) + sel(tum(s.yoyYtd), warnaTum(s.yoyYtd)) +
+        sel(ada(selisih) ? (selisih > 0 ? '+' : '') + ang(selisih) : '–', warnaTum(selisih)) + sel(totYtd && totYtd.dppYtd ? p1(s.dppYtd / totYtd.dppYtd) : '–'));
+      var mg = ada(s.margin) && ada(s.tgtMargin) ? (s.margin >= s.tgtMargin ? 'hijau' : 'merah') : '';
+      t3 += barisLap(b, sel(ang(s.lk)) + sel(p1(s.margin), mg) + sel(b.jenis === 'cabang' || b.jenis === 'nasional' ? p1(s.tgtMargin) : '–') + sel(p1(s.marginYtd)) +
+        sel(b.jenis === 'wilayah' ? '–' : p1(s.diskon)) + sel(ang(s.faktur)) + sel(b.jenis === 'wilayah' ? '–' : ang(s.partshop)));
+    });
+    h += '<div class="judul-baris">Penjualan · ' + esc(LAP.labelPeriode) + '</div><div class="kartu tabel-geser"><table class="peta"><thead><tr><th>Cabang</th><th>Penjualan DPP (Rp)</th><th>Target (Rp)</th><th>Ach</th>' +
+      '<th>Bulan lalu (Rp)</th><th>MoM</th><th>Tahun lalu (Rp)</th><th>YoY</th></tr></thead><tbody>' + t1 + '</tbody></table></div>';
+    h += '<div class="judul-baris">Penjualan · ' + esc(ytdLabel()) + '</div><div class="kartu tabel-geser"><table class="peta"><thead><tr><th>Cabang</th><th>Penjualan YTD (Rp)</th><th>Target YTD (Rp)</th><th>Ach</th>' +
+      '<th>Tahun lalu YTD (Rp)</th><th>YoY</th><th>Selisih vs target (Rp)</th><th>Porsi</th></tr></thead><tbody>' + t2 + '</tbody></table></div>';
+    h += '<div class="judul-baris">Profitabilitas · ' + esc(LAP.labelMargin) + (LAP.marginKosong ? ' · margin belum tersedia (HPP belum diposting untuk semua bulan periode ini)' : LAP.labelMargin !== LAP.labelPeriode ? ' · margin ' + esc(LAP.labelPeriode) + ' belum tersedia' : '') +
+      '</div><div class="kartu tabel-geser"><table class="peta"><thead><tr><th>Cabang</th><th>Laba kotor (Rp)</th><th>Margin</th><th>Target margin</th><th>Margin YTD</th>' +
+      '<th>Diskon</th><th>Faktur</th><th>Partshop</th></tr></thead><tbody>' + t3 + '</tbody></table></div>';
+    h += '<p class="ket kecil">Penjualan = DPP ke partshop, hanya 8 cabang kanal partshop (LTM, CKP, LMP, SMG, MGL, KBM, SDA, DPS). Margin = laba kotor ÷ DPP, tersedia setelah HPP diposting ' +
+      '(biasanya tgl 2–5 bulan berikutnya). Porsi = bagian dari penjualan YTD total. Sumber: Dashboard Sparepart dan Sparepart per Item 2026.</p>';
+    h += stokHtml('sparepart');
+    return h;
+  }
+
+
+  // ---------- STOK untuk Ringkasan & Cabang (v1.3) ----------
+  /** Kode gudang yang masuk sebuah baris cakupan: cabang = induk + sub-cabangnya, wilayah, atau nasional (semua, termasuk HO). */
+  function kodeStokDari(b) {
+    if (!TREN || !TREN.inv) return [];
+    if (b.jenis === 'nasional') return Object.keys(TREN.inv.data);
+    var semua = META.cabang.map(function (c) { return { kode: c.kode, induk: c.kode, wil: c.wilayah }; })
+      .concat(META.subCabang.map(function (c) { return { kode: c.kode, induk: c.induk, wil: c.wilayah }; }));
+    return semua.filter(function (c) { return b.jenis === 'wilayah' ? c.wil === b.kode : c.induk === b.kode; }).map(function (c) { return c.kode; });
+  }
+  function stokBulan(kodes, y, m) {
+    var I = TREN && TREN.inv; if (!I || y !== I.tahun || m < 1 || m > 12) return null;
+    var t = null;
+    kodes.forEach(function (k) { var x = (I.data[k] || [])[m - 1]; if (x) { t = t || { b: 0, i: 0, o: 0, e: 0 }; t.b += x.b; t.i += x.i; t.o += x.o; t.e += x.e; } });
+    return t;
+  }
+  /** Ringkasan stok untuk satu cakupan pada bulan periode terpilih (atau bulan terakhir yang ada). */
+  function stokInfo(b) {
+    var I = TREN && TREN.inv; if (!I || !I.bulanAkhir) return null;
+    var pil = bulanPilihan(), m = pil.y > I.tahun ? I.bulanAkhir : pil.y < I.tahun ? 0 : Math.min(pil.m, I.bulanAkhir);
+    if (!m) return null;
+    var kodes = kodeStokDari(b), x = stokBulan(kodes, I.tahun, m), l = stokBulan(kodes, I.tahun, m - 1);
+    if (!x) return null;
+    var e3 = 0, o3 = 0;
+    for (var mm = Math.max(1, m - 2); mm <= m; mm++) { var z = stokBulan(kodes, I.tahun, mm); if (z) { e3 += z.e; o3 += z.o; } }
+    return { m: m, label: BULAN[m - 1] + ' ' + I.tahun, labelLalu: m > 1 ? BULAN[m - 2] + ' ' + I.tahun : '', x: x, l: l,
+      r: x.o > 0 ? x.e / x.o : null, rl: l && l.o > 0 ? l.e / l.o : null, r3: o3 > 0 ? e3 / o3 : null,
+      rentang3: m >= 3 ? BULAN[m - 3].slice(0, 3) + '–' + BULAN[m - 1].slice(0, 3) : 'sejak Jan',
+      catatan: pil.y !== I.tahun || pil.m !== m ? 'Data stok ' + BULAN[pil.m - 1] + ' belum diisi di file sumber' : '' };
+  }
+  function kartuStok(b) {
+    if (!TREN) return '';
+    var s = stokInfo(b);
+    if (!s) return kartu('Stok sparepart', esc(dataPer('INV')), '–', '', 'Data stok belum tersedia', [], '');
+    return kartu('Stok sparepart', 'stok ' + esc(s.label), rasio(s.r), '', 'Ratio stok · stok akhir ÷ barang keluar', [
+      'Stok akhir ' + rp(s.x.e) + (s.l ? ' (' + tum(naik(s.x.e, s.l.e)) + ' vs ' + esc(s.labelLalu) + ')' : ''),
+      'Barang keluar ' + rp(s.x.o) + ' · masuk ' + rp(s.x.i),
+      (s.labelLalu ? esc(s.labelLalu) + ' ' + rasio(s.rl) + ' · ' : '') + 'ratio 3 bulan (' + s.rentang3 + ') ' + rasio(s.r3),
+      s.catatan
+    ], '<a onclick="bukaHal(\'sparepart\')">Ratio semua cabang ›</a>');
+  }
+  function stokKartuRingkasan() {
+    var judul = '<div class="judul-baris">Stok sparepart · ratio stok';
+    if (!pastikanTren('ringkasan')) return judul + '</div><div class="kartu"><div class="kosong"><div class="putar"></div>Mengambil data stok…</div></div>';
+    var b = barisCakupan(), s = stokInfo(b);
+    if (!s) return judul + '</div><div class="kartu"><p class="ket">Data stok belum tersedia untuk periode ini (file PART PERF26, ' + esc(dataPer('INV')) + ').</p></div>';
+    var cab = RING.baris.filter(function (x) { return x.jenis === 'cabang'; }).map(function (x) {
+      var i = stokInfo(x); return { kode: x.kode, r: i ? i.r : null };
+    }).filter(function (x) { return ada(x.r); });
+    var naikUrut = cab.slice().sort(function (a, c) { return c.r - a.r; }), turunUrut = cab.slice().sort(function (a, c) { return a.r - c.r; });
+    var wil = RING.baris.filter(function (x) { return x.jenis === 'wilayah'; }).map(function (x) { var i = stokInfo(x); return judulKata(x.kode) + ' ' + rasio(i && i.r); });
+    var nama = b.jenis === 'cabang' ? b.kode : b.nama;
+    var h = judul + ' · ' + esc(s.label) + (b.jenis === 'nasional' ? '' : ' · ' + esc(nama)) + '</div><div class="kpi-grid tiga">';
+    h += kartu('Ratio stok', esc(dataPer('INV')), rasio(s.r), '', 'stok akhir ÷ barang keluar · ' + esc(s.label), [
+      s.labelLalu ? 'vs ' + esc(s.labelLalu) + ': ' + rasio(s.rl) : '',
+      'Ratio 3 bulan (' + s.rentang3 + '): ' + rasio(s.r3),
+      s.catatan || 'Bulan sesuai periode terpilih'
+    ], (function () { var u = (META.sumber.filter(function (x) { return x.kode === 'INV'; })[0] || {}).url; return u ? '<a target="_blank" href="' + esc(u) + '">File inventory (PART PERF26) ↗</a>' : ''; })());
+    h += kartu('Stok akhir vs bulan lalu', '', s.l ? tum(naik(s.x.e, s.l.e)) : '–', '', 'Stok akhir ' + rp(s.x.e), [
+      s.l ? 'vs ' + esc(s.labelLalu) + ': ' + rp(s.l.e) : '',
+      'Barang keluar ' + esc(s.label) + ': ' + rp(s.x.o),
+      'Belum ada data 2025 di file sumber, jadi belum ada YoY'
+    ], '');
+    h += kartu('Ratio stok per cabang', '', cab.length ? rasio(turunUrut[0].r) + ' – ' + rasio(naikUrut[0].r) : '–', '', 'rentang ' + cab.length + ' cabang (sub-cabang digabung ke induknya)', [
+      'Tertinggi: ' + naikUrut.slice(0, 5).map(function (x) { return x.kode + ' ' + rasio(x.r); }).join(', '),
+      'Terendah: ' + turunUrut.slice(0, 5).map(function (x) { return x.kode + ' ' + rasio(x.r); }).join(', '),
+      'Wilayah: ' + wil.join(' · ')
+    ], '<a onclick="bukaHal(\'sparepart\')">Tabel lengkap di halaman Sparepart ›</a>');
+    return h + '</div>';
+  }
+
+  // ---------- STOK & RATIO STOK (v1.2, inventory value file PART PERF26) ----------
+  function pastikanTren(hal) {
+    if (TREN) return true;
+    if (!TREN_MUAT) {
+      TREN_MUAT = true;
+      google.script.run.withSuccessHandler(function (t) { TREN = t; TREN_MUAT = false; if (STATE.hal === hal || !periodeBawaan()) tampil(); })
+        .withFailureHandler(function (e) { TREN_MUAT = false; galat(e); }).getTren(TOKEN);
+    }
+    return false;
+  }
+  function rasio(x) { return ada(x) ? x.toFixed(2).replace('.', ',') + 'x' : '–'; }
+
+  function stokHtml(hal) {
+    var judul = '<div class="judul-baris">Stok &amp; ratio stok per cabang';
+    if (!pastikanTren(hal)) return judul + '</div><div class="kartu"><div class="kosong"><div class="putar"></div>Mengambil data stok…</div></div>';
+    var I = TREN.inv;
+    if (!I || !I.bulanAkhir) return judul + '</div><div class="kartu"><p class="ket">Data inventory belum terbaca dari file sumber (baris INV di LINK SUMBER).</p></div>';
+    var pil = bulanPilihan(), m = pil.y > I.tahun ? I.bulanAkhir : pil.y < I.tahun ? 0 : Math.min(pil.m, I.bulanAkhir);
+    if (!m) return judul + '</div><div class="kartu"><p class="ket">Data stok hanya tersedia untuk tahun ' + I.tahun + '.</p></div>';
+    var catatan = pil.y !== I.tahun || pil.m !== m ? 'Data stok ' + BULAN[pil.m - 1] + ' ' + pil.y + ' belum ada di file sumber; ditampilkan bulan terakhir yang tersedia (' + BULAN[m - 1] + ' ' + I.tahun + '). ' : '';
+    var jumlah = function (kodes, mm) {
+      if (mm < 1) return null;
+      var t = null;
+      kodes.forEach(function (k) { var x = (I.data[k] || [])[mm - 1]; if (x) { t = t || { b: 0, i: 0, o: 0, e: 0 }; t.b += x.b; t.i += x.i; t.o += x.o; t.e += x.e; } });
+      return t;
+    };
+    var r = function (x) { return x && x.o > 0 ? x.e / x.o : null; };
+    var r3 = function (kodes) {
+      var e = 0, o = 0;
+      for (var mm = Math.max(1, m - 2); mm <= m; mm++) { var x = jumlah(kodes, mm); if (x) { e += x.e; o += x.o; } }
+      return o > 0 ? e / o : null;
+    };
+    var aktif = kodeCakupan();
+    var baris = function (label, kodes, kelas, kunciAktif, tanpaRasio) {
+      var x = jumlah(kodes, m), l = jumlah(kodes, m - 1);
+      if (!x) return '';
+      var g = l ? naik(x.e, l.e) : null;
+      return '<tr class="' + (kelas || '') + (kunciAktif && kunciAktif.indexOf(aktif) >= 0 ? ' aktif' : '') + '"><td>' + label + '</td>' +
+        sel(ang(x.b)) + sel(ang(x.i)) + sel(ang(x.o)) + sel(ang(x.e)) + (tanpaRasio ? sel('–') + sel('–') + sel('–') : sel('<b>' + rasio(r(x)) + '</b>') + sel(rasio(r(l))) + sel(rasio(r3(kodes)))) +
+        sel(ada(g) ? tum(g) : '–') + '</tr>';
+    };
+    var semua = Object.keys(I.data), t = '';
+    META.wilayah.forEach(function (w) {
+      var induk = META.cabang.filter(function (c) { return c.wilayah === w; });
+      var sub = META.subCabang.filter(function (c) { return c.wilayah === w; });
+      var kodesW = induk.map(function (c) { return c.kode; }).concat(sub.map(function (c) { return c.kode; }));
+      t += baris('Wilayah ' + esc(judulKata(w)), kodesW, 'ringkas', [w]);
+      induk.forEach(function (c) {
+        t += baris(esc(c.kode + ' · ' + c.nama), [c.kode], '', [c.kode]);
+        sub.filter(function (s) { return s.induk === c.kode; }).forEach(function (s) {
+          t += baris('&nbsp;&nbsp;↳ ' + esc(s.kode + ' · ' + s.nama), [s.kode], '', [c.kode]);
+        });
+      });
+    });
+    var dikenal = META.cabang.map(function (c) { return c.kode; }).concat(META.subCabang.map(function (c) { return c.kode; }));
+    semua.filter(function (k) { return dikenal.indexOf(k) < 0; }).forEach(function (k) { t += baris(esc(k === 'HO' ? 'HO · gudang pusat' : k), [k], '', null, k === 'HO'); });
+    t += baris('Nasional (semua gudang)', semua, 'ringkas', ['NASIONAL']);
+    return judul + ' · ' + BULAN[m - 1] + ' ' + I.tahun + '</div><div class="kartu tabel-geser"><table class="peta tren"><thead><tr><th>Cabang</th><th>Stok awal (Rp)</th><th>Masuk / tebusan (Rp)</th>' +
+      '<th>Keluar (Rp)</th><th>Stok akhir (Rp)</th><th>Ratio stok</th><th>Ratio ' + (m > 1 ? BULAN[m - 2] : 'bln lalu') + '</th><th>Ratio 3 bulan</th><th>Stok akhir vs bln lalu</th></tr></thead><tbody>' + t +
+      '</tbody></table><p class="ket kecil">' + catatan + 'Ratio stok = stok akhir ÷ barang keluar bulan itu (berapa bulan stok cukup bila keluarnya tetap). Ratio 3 bulan = Σ stok akhir ÷ Σ keluar ' +
+      (m >= 3 ? BULAN[m - 3] + '–' + BULAN[m - 1] : 'sejak Januari') + '. Satu cabang = gabungan semua gudangnya (sparepart, SVC, BDR); sub-cabang ditampilkan terpisah dan ikut dijumlah di wilayahnya. HO (gudang pusat) hampir tidak mengeluarkan barang, jadi ratio-nya tidak dihitung, tetapi stoknya ikut di Nasional. ' +
+      'Perbandingan dengan tahun lalu belum bisa karena file sumber hanya berisi 2026. Sumber: PART PERF26, tab INVENTORY VALUE ALL CBG&#39;26 (' + esc(dataPer('INV')) + ').</p></div>';
+  }
+
+  function halPosisi() {
+    if (!pastikanLap() || !pastikanRing(function () { if (STATE.hal === 'posisi') tampil(); })) return '<div class="kosong"><div class="putar"></div>Mengambil booking dan posisi…</div>';
+    var h = judulLap('Booking SSR dan posisi');
+    var t1 = '';
+    LAP.baris.forEach(function (b) {
+      var s = b.ssr;
+      t1 += barisLap(b, sel(ang(s.book)) + sel(ang(s.ue)) + sel(ang(s.bjt)) + sel(p1(s.pct), warnaSsr(s.pct)) + sel(ang(s.tgt)) + sel(p0(s.cap)) +
+        sel(p1(s.pctYtd), warnaSsr(s.pctYtd)) + sel(p0(s.capYtd)));
+    });
+    h += '<div class="judul-baris">Booking SSR → unit entry · ' + esc(LAP.labelPeriode) + ' dan YTD sejak Juli 2026</div><div class="kartu tabel-geser"><table class="peta"><thead><tr>' +
+      '<th>Cabang</th><th>Booking</th><th>Jadi UE</th><th>Belum jatuh tempo</th><th>% jadi UE</th><th>Target booking</th><th>Capaian</th><th>% jadi UE YTD</th><th>Capaian YTD</th></tr></thead><tbody>' +
+      t1 + '</tbody></table><p class="ket kecil">% jadi UE = jadi UE ÷ (booking − belum jatuh tempo). Hijau ≥75%, kuning ≥65%. Capaian = booking ÷ target booking (80% dari target UE, prorata hari kerja).</p></div>';
+
+    var t2 = '';
+    RING.baris.forEach(function (b) {
+      var w = b.wo, pi = b.pi, ar = b.ar;
+      t2 += barisLap(b, sel(ang(w.w30)) + sel(p0(w.pct30)) + sel(ang(w.nilai30)) + sel(ang(pi.jml)) + sel(ang(pi.rp)) + sel(ang(pi.rawanJml)) +
+        sel(p1(ar.svcPct), warnaAr(ar.svcPct)) + sel(ar.prtTot > 0 ? p1(ar.prtPct) : '–', ar.prtTot > 0 ? warnaAr(ar.prtPct) : ''));
+    });
+    h += '<div class="judul-baris">' + (RING._kustom ? 'Posisi · ' + esc(RING.posisiLabel) : 'Posisi saat ini · WO ' + esc(dataPer('WO')) + ' · PI ' + esc(dataPer('PI')) + ' · piutang ' + esc(dataPer('AR'))) + '</div>' +
+      '<div class="kartu tabel-geser"><table class="peta"><thead><tr><th>Cabang</th><th>WO &gt;30 hr</th><th>% &gt;30 hr</th><th>Nilai &gt;30 hr (Rp)</th><th>PI pending</th><th>PI (Rp)</th>' +
+      '<th>PI &gt;7 hr</th><th>Piutang svc</th><th>Piutang part</th></tr></thead><tbody>' + t2 + '</tbody></table></div>';
+    h += riwayatHtml();
+    return h;
+  }
+
+  // ---------- grafik riwayat posisi harian ----------
+  var METRIK_RW = [
+    ['WO_30', 'WO >30 hari', 'ang'], ['WO_NILAI30', 'Nilai WO >30 hari (Rp)', 'rp'], ['PI_JML', 'Invoice pending', 'ang'], ['PI_RP', 'Nilai invoice pending (Rp)', 'rp'],
+    ['PI_RAWAN_JML', 'Invoice >7 hari', 'ang'], ['AR_SVC_PCT', 'Piutang service lewat JT', 'pct'], ['AR_PRT_PCT', 'Piutang sparepart lewat JT', 'pct']
+  ];
+
+  function seriRiwayat(metrik, b) {
+    var S = LAP.riwayat.seri, n = LAP.riwayat.tanggal.length;
+    var kodeCab = function (x) { return RING.baris.filter(function (r) { return r.jenis === 'cabang' && (x === 'NASIONAL' || r.wil === x || r.kode === x); }).map(function (r) { return r.kode; }); };
+    var jumlah = function (m, kodes) {
+      var out = []; for (var i = 0; i < n; i++) { var s = null; kodes.forEach(function (k) { var v = ((S[m] || {})[k] || [])[i]; if (ada(v)) s = (s || 0) + v; }); out.push(s); } return out;
+    };
+    if (b.jenis === 'cabang' || b.jenis === 'nasional') {
+      var k = b.jenis === 'nasional' ? 'NASIONAL' : b.kode;
+      var d = ((S[metrik] || {})[k] || []).slice(); while (d.length < n) d.push(null); return d;
+    }
+    var kodes = kodeCab(b.kode);
+    if (metrik === 'AR_SVC_PCT' || metrik === 'AR_PRT_PCT') {
+      var t = jumlah(metrik === 'AR_SVC_PCT' ? 'AR_SVC_TOT' : 'AR_PRT_TOT', kodes), l = jumlah(metrik === 'AR_SVC_PCT' ? 'AR_SVC_LJT' : 'AR_PRT_LJT', kodes);
+      return t.map(function (x, i) { return x ? l[i] / x : null; });
+    }
+    return jumlah(metrik, kodes);
+  }
+
+  function riwayatHtml() {
+    var b = barisCakupan(), tgl = LAP.riwayat.tanggal;
+    var m = METRIK_RW.filter(function (x) { return x[0] === RW.metrik; })[0] || METRIK_RW[0];
+    var d = seriRiwayat(m[0], b);
+    var fmt = m[2] === 'rp' ? rp : m[2] === 'pct' ? p1 : ang;
+    var h = '<div id="kotakRw"><div class="judul-baris">Tren posisi harian · ' + esc(b.nama) + '</div><div class="kartu"><div class="chip-baris">' +
+      METRIK_RW.map(function (x) { return '<a class="chip' + (x[0] === m[0] ? ' aktif' : '') + '" onclick="gantiMetrik(\'' + x[0] + '\')">' + esc(x[1]) + '</a>'; }).join('') + '</div>';
+    var titik = d.map(function (v, i) { return { i: i, v: v }; }).filter(function (p) { return ada(p.v); });
+    if (titik.length < 2) return h + '<p class="ket">Riwayat belum cukup untuk grafik (dicatat sekali sehari mulai 24 Nov 2026).</p></div></div>';
+    var W = 760, H = 220, kiri = 70, kanan = 20, atas = 20, bawah = 36;
+    var vs = titik.map(function (p) { return p.v; }), mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs);
+    if (mn === mx) { mn = mn * 0.9; mx = mx * 1.1 || 1; }
+    var pad = (mx - mn) * 0.15; mn = Math.max(0, mn - pad); mx = mx + pad;
+    var X = function (i) { return kiri + (tgl.length === 1 ? 0 : i / (tgl.length - 1)) * (W - kiri - kanan); };
+    var Y = function (v) { return atas + (1 - (v - mn) / (mx - mn)) * (H - atas - bawah); };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="grafik" role="img" aria-label="' + esc(m[1]) + '">';
+    [0, 0.5, 1].forEach(function (f) {
+      var v = mn + f * (mx - mn), y = Y(v);
+      svg += '<line x1="' + kiri + '" x2="' + (W - kanan) + '" y1="' + y + '" y2="' + y + '" class="garis-bantu"/><text x="' + (kiri - 8) + '" y="' + (y + 4) + '" text-anchor="end" class="label-sumbu">' + esc(fmt(v)) + '</text>';
+    });
+    tgl.forEach(function (t, i) {
+      if (tgl.length > 10 && i % Math.ceil(tgl.length / 10) && i !== tgl.length - 1) return;
+      svg += '<text x="' + X(i) + '" y="' + (H - 12) + '" text-anchor="middle" class="label-sumbu">' + esc(t.slice(8, 10) + '/' + t.slice(5, 7)) + '</text>';
+    });
+    svg += '<polyline fill="none" class="garis-data" points="' + titik.map(function (p) { return X(p.i) + ',' + Y(p.v); }).join(' ') + '"/>';
+    titik.forEach(function (p) { svg += '<circle cx="' + X(p.i) + '" cy="' + Y(p.v) + '" r="3.5" class="titik"><title>' + esc(tgl[p.i] + ': ' + fmt(p.v)) + '</title></circle>'; });
+    var akhir = titik[titik.length - 1];
+    svg += '<text x="' + Math.min(X(akhir.i), W - kanan) + '" y="' + (Y(akhir.v) - 10) + '" text-anchor="end" class="label-akhir">' + esc(fmt(akhir.v)) + '</text></svg>';
+    var awal = titik[0], ubah = ada(awal.v) && awal.v ? akhir.v / awal.v - 1 : null;
+    return h + svg + '<p class="ket kecil">' + esc(m[1]) + ' dari ' + esc(tgl[awal.i]) + ' (' + esc(fmt(awal.v)) + ') ke ' + esc(tgl[akhir.i]) + ' (' + esc(fmt(akhir.v)) + ')' +
+      (ada(ubah) ? ', berubah ' + tum(ubah) : '') + '. Dicatat otomatis tiap pagi oleh script laporan (posisi kemarin).</p></div></div>';
+  }
+
+  function gantiMetrik(m) { RW.metrik = m; var el = $('kotakRw'); if (el) el.outerHTML = riwayatHtml(); }
+
+  function lencana(status, dataPer) {
+    var putus = !/^OK/i.test(status);
+    var lama = /belum diperbarui/i.test(dataPer || '');
+    var kelas = putus ? 'putus' : (lama ? 'waspada' : 'ok');
+    return '<span class="lencana ' + kelas + '">' + esc(putus ? status || 'Belum tersambung' : (lama ? 'Perlu cek' : 'OK')) + '</span>';
+  }
+
+  function kartuSumberRingkas() {
+    var ok = META.sumber.filter(function (s) { return /^OK/i.test(s.status); }).length;
+    return '<div class="kartu"><h3>Status sumber data</h3><p>' + ok + ' dari ' + META.sumber.length +
+      ' sumber tersambung · data disegarkan ' + esc(META.refresh || '–') +
+      '. <a href="#" onclick="STATE.hal=\'sumber\';simpanUrl();tampil();return false">Lihat rincian</a></p></div>';
+  }
+
+  // File sparepart 12 tab (SPR) adalah salinan statis; angka penjualan terbaru datang dari SPRB
+  // SPR dianggap tertinggal bila tanggal datanya berbeda dari SPRB (file live)
+  function sprTertinggal() { return dataPer('SPR') && dataPer('SPRB') && dataPer('SPR') !== dataPer('SPRB'); }
+  function catatanSumber(kode) {
+    return kode === 'SPR' && sprTertinggal() ? '<div class="redup">salinan statis dari dashboard sparepart, belum diperbarui; penjualan terbaru dari SPRB (' + esc(dataPer('SPRB')) + ')</div>' : '';
+  }
+  function catatanArea(kode) {
+    return kode === 'SPR' && sprTertinggal() ? ' <span class="redup">· isi tab ' + esc(dataPer('SPR')) + ' (salinan statis); penjualan bulan berjalan ada di halaman Sparepart, ' + esc(dataPer('SPRB')) + '</span>' : '';
+  }
+
+  function halSumber() {
+    var s = '<h2>Sumber Data</h2><p class="ket">Status 8 file sumber dan semua tab detail yang bisa dibuka. ' +
+      'Data disegarkan ' + esc(META.refresh || '–') + '. ' + esc(META.riwayat || '') + '</p>';
+    s += '<div class="kartu"><h3>File sumber</h3><table><thead><tr><th>Kode</th><th>Area</th><th>Nama file</th><th>Data per</th><th>Status</th><th></th></tr></thead><tbody>' +
+      META.sumber.map(function (x) {
+        return '<tr><td class="kode">' + esc(x.kode) + '</td><td>' + esc(x.area) + '</td><td>' + esc(x.nama.split(' — ')[0]) +
+          '</td><td>' + esc(x.dataPer) + catatanSumber(x.kode) + '</td><td>' + lencana(x.status, x.kode === 'SPR' && sprTertinggal() ? x.dataPer + ' belum diperbarui' : x.dataPer) + '</td><td>' +
+          (x.url ? '<a class="tombol garis" target="_blank" href="' + esc(x.url) + '">Buka ↗</a>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+
+    var per = {};
+    META.katalog.forEach(function (k, i) { k._i = i; (per[k.kode] = per[k.kode] || []).push(k); });
+    s += '<div class="kartu"><h3>Tab detail di file sumber</h3><p class="ket"><b>Lihat di web</b> = isi tab tampil di sini sebagai tabel ringan (lebih cepat, hanya baca). <b>Spreadsheet ↗</b> = buka tab aslinya. ' +
+      'Tab yang memakai sel pilih cabang diarahkan ke halaman atau daftar web app yang setara.</p>';
+    Object.keys(per).forEach(function (kode) {
+      s += '<div class="area">' + esc(NAMA_AREA[kode] || kode) + catatanArea(kode) + '</div><table><tbody>' +
+        per[kode].map(function (k) {
+          return '<tr><td style="width:24%"><b>' + esc(k.tab) + '</b></td><td>' + esc(k.isi) + '</td><td style="width:1%">' +
+            (k.url ? '<span class="dua-tombol"><a class="tombol" onclick="lihatWeb(' + k._i + ')">Lihat di web</a> <a class="tombol garis" target="_blank" href="' + esc(k.url) + '">Spreadsheet ↗</a></span>' : '–') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    });
+    s += '</div>';
+    s += '<p class="ket">Sheet master: <a target="_blank" href="' + urlTab(META.gid.LINK_SUMBER) + '">LINK SUMBER ↗</a></p>';
+    return s;
+  }
+</script>
+
+</body>
+</html>
